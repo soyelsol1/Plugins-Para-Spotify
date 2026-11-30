@@ -1,8 +1,8 @@
 # 🎵 Plugins para Spotify
 
-**Instalador de un solo clic para Windows que deja tu Spotify de escritorio con plugins y un tema ya instalados.**
+**Instalador de un solo clic para Windows que deja tu Spotify de escritorio con plugins y un tema ya puestos.**
 
-Descargas el programa, **marcas los plugins que quieres** (todos, ninguno o solo algunos), le das a **Instalar plugins**, esperas un par de minutos y Spotify se abre solo con todo puesto. Sin comandos, sin PowerShell, sin copiar archivos a mano.
+Descargas el programa, dejas marcado lo que quieres instalar, pulsas **Instalar plugins**, esperas un par de minutos y listo. Sin comandos, sin PowerShell, sin copiar archivos a mano. Y si más adelante quieres otro plugin, **pegas su enlace de GitHub en la propia aplicación** y se instala solo.
 
 Por debajo usa [Spicetify](https://spicetify.app), la herramienta de código abierto para personalizar Spotify. Este proyecto solo automatiza todo el proceso.
 
@@ -15,9 +15,9 @@ Por debajo usa [Spicetify](https://spicetify.app), la herramienta de código abi
 - [¿Qué hace exactamente?](#-qué-hace-exactamente)
 - [Requisitos](#-requisitos)
 - [Instalación paso a paso](#-instalación-paso-a-paso)
-- [Qué viene instalado de serie](#-qué-viene-instalado-de-serie)
+- [Qué se instala](#-qué-se-instala)
 - [Si ya tenías tus propios plugins o tema](#-si-ya-tenías-tus-propios-plugins-o-tema)
-- [Añadir más plugins o cambiar el tema](#-añadir-más-plugins-o-cambiar-el-tema)
+- [Añadir más plugins o temas](#-añadir-más-plugins-o-temas)
 - [Si Spotify se actualiza y desaparece todo](#-si-spotify-se-actualiza-y-desaparece-todo)
 - [Problemas frecuentes](#-problemas-frecuentes)
 - [Desinstalar](#-desinstalar)
@@ -25,16 +25,17 @@ Por debajo usa [Spicetify](https://spicetify.app), la herramienta de código abi
 - [Crear el .exe tú mismo](#-crear-el-exe-tú-mismo)
 - [Cómo funciona por dentro](#-cómo-funciona-por-dentro)
 - [Créditos](#-créditos)
+- [Licencia](#-licencia)
 
 ---
 
 ## ✨ ¿Qué hace exactamente?
 
-1. **Comprueba que tienes Spotify de escritorio** instalado.
+1. **Comprueba que tienes Spotify de escritorio** instalado y que hay conexión a internet.
 2. **Descarga e instala Spicetify** y su **Marketplace** (una tienda dentro de Spotify para buscar más plugins y temas).
-3. **Descarga e instala los plugins y el tema que hayas marcado** en la lista (puedes elegir todos, ninguno o los que quieras).
-4. **Aplica los cambios** y **abre Spotify** ya personalizado.
-5. Opcionalmente, **deja activada la reparación automática**: si Spotify se actualiza y pierde los plugins, se vuelven a poner solos (ver [más abajo](#-si-spotify-se-actualiza-y-desaparece-todo)).
+3. **Descarga los plugins y el tema** que hayas dejado marcados en la lista.
+4. **Aplica los cambios** en Spotify.
+5. **Deja una comprobación automática** que se ejecuta al iniciar sesión en Windows (ver [más abajo](#-si-spotify-se-actualiza-y-desaparece-todo)).
 
 Todo se muestra en una ventana sencilla con una barra de progreso y mensajes en español. Si algo falla, te dice qué ha pasado y te deja pulsar **Reintentar**.
 
@@ -55,64 +56,40 @@ Todo se muestra en una ventana sencilla con una barra de progreso y mensajes en 
 
 ## 🚀 Instalación paso a paso
 
-1. Ve a la sección **[Releases](../../releases)** de este repositorio y descarga **`Plugins para Spotify.exe`**.
-2. Abre el archivo.
+1. Ve a la sección **[Releases](../../releases)** de este repositorio y descarga **`Plugins.para.Spotify.exe`**.
+2. Ábrelo.
    - Si Windows muestra el aviso azul *"Windows protegió su PC"*, pulsa **Más información → Ejecutar de todas formas**. (Es normal: el programa no está firmado con certificado de pago. Explicación en [Avisos importantes](#-avisos-importantes)).
-3. Asegúrate de que **Spotify está instalado** (aunque no hace falta tenerlo abierto).
-4. **Marca lo que quieres instalar.** Cada plugin tiene un interruptor (la bolita a la derecha = instalado, a la izquierda = no) con su descripción, y arriba a la derecha tienes los atajos **Todos** y **Ninguno**. Si no tocas nada, se instala lo que viene marcado de serie.
+3. Asegúrate de que **Spotify está instalado** (no hace falta tenerlo abierto).
+4. En la lista **"Se instalará esto"**, **quita las casillas** de lo que no quieras. Por defecto viene todo marcado.
 5. Pulsa **Instalar plugins**.
 6. Espera un par de minutos **sin cerrar la ventana**. Verás cómo avanzan los tres pasos:
    - Preparando Spotify
    - Descargando e instalando Spicetify
-   - Instalando plugins y tema
-7. Cuando termine, **Spotify se abre solo** con los plugins y el tema ya puestos. 🎉
+   - Activando los plugins
+7. Cuando termine, pulsa **Abrir Spotify**. En la barra lateral de Spotify tendrás el **Marketplace**. 🎉
 
 ---
 
-## 🔌 Qué puedes instalar
+## 🔌 Qué se instala
 
-Todo aparece como una lista de interruptores dentro del programa. **Viene todo marcado de serie**, y tú decides qué dejas.
+Todo aparece como una lista de casillas dentro del programa, **todas marcadas de serie**. Tú decides qué dejas.
 
 ### 🎨 Tema
 
 | Tema | Descripción |
 |---|---|
-| [**DefaultDynamic**](https://github.com/JulienMaille/spicetify-dynamic-theme) | Versión retocada del tema por defecto, con modo claro/oscuro automático, fondo con la carátula y **color de resalte que cambia según la portada** de la canción que suena. |
+| [**DefaultDynamic**](https://github.com/JulienMaille/spicetify-dynamic-theme) | Versión retocada del tema por defecto, con modo claro/oscuro y **color de resalte que cambia según la portada** de la canción que suena. |
 
 ### 🧩 Plugins
 
-Los plugins vienen de estos repositorios (la lista puede variar si sus autores cambian algo):
-
-#### [rxri/spicetify-extensions](https://github.com/rxri/spicetify-extensions)
-| Plugin | Qué hace | Marcado de serie |
+| Plugin | Qué hace | Repositorio |
 |---|---|---|
-| **Adblockify** | Intenta bloquear anuncios y ventanas promocionales. *(Ver [avisos](#-avisos-importantes))* | ✅ |
-| **Writeify** | Permite tomar notas sobre canciones, álbumes y artistas (añade un botón arriba a la izquierda). | ✅ |
-| **Phrase to Playlist** | Convierte una frase en una playlist con canciones cuyos títulos forman esa frase. | ✅ |
-| **Wikify** | Muestra la página de Wikipedia de un artista. | ✅ |
+| **Adblockify** | Intenta bloquear anuncios y ventanas promocionales. *(Ver [avisos](#-avisos-importantes))* | [rxri/spicetify-extensions](https://github.com/rxri/spicetify-extensions) |
+| **Playlist Icons** | Añade el icono de cada playlist en el menú contextual de *Añadir a playlist*. | [jeroentvb/spicetify-playlist-icons](https://github.com/jeroentvb/spicetify-playlist-icons) |
+| **Playlist Labels** | Muestra **en qué playlists aparece cada canción**, directamente en la lista, con etiquetas para saltar a la playlist o quitar la canción. | [qixing-jk/spicetify-playlist-labels](https://github.com/qixing-jk/spicetify-playlist-labels) |
+| **Upcoming Song** | Muestra la siguiente canción de la cola junto a la que está sonando. Se instalan también las demás extensiones de ese repositorio. | [fl3xm3ist3r/spicetifyExtensions](https://github.com/fl3xm3ist3r/spicetifyExtensions) |
 
-#### [daksh2k/Spicetify-stuff](https://github.com/daksh2k/Spicetify-stuff)
-| Plugin | Qué hace |
-|---|---|
-| **Save Playlists** | Guarda una copia de cualquier playlist. |
-| **Play Next** | Añade canciones, álbumes o playlists al principio de la cola. |
-| **Volume Percentage** | Muestra el porcentaje de volumen. |
-| **Atajos de teclado extra** | Más atajos de teclado para controlar Spotify. |
-| **Modo pantalla completa** | Pantalla completa con la carátula y los controles. |
-| **Auto Skip** | Salta automáticamente remixes, versiones acústicas, en directo, etc. |
-
-Todos marcados de serie. Consulta su [lista completa](https://github.com/daksh2k/Spicetify-stuff/blob/master/EXTENSIONS.md).
-
-#### [qixing-jk/spicetify-playlist-labels](https://github.com/qixing-jk/spicetify-playlist-labels) ✅
-Muestra **en qué playlists aparece cada canción**, directamente en la lista de canciones, con etiquetas para saltar a la playlist o quitar la canción.
-
-#### [jeroentvb/spicetify-playlist-icons](https://github.com/jeroentvb/spicetify-playlist-icons) ✅
-Añade el **icono de cada playlist** en el menú contextual de *Añadir a playlist*.
-
-#### [fl3xm3ist3r/spicetifyExtensions](https://github.com/fl3xm3ist3r/spicetifyExtensions) ✅
-**Upcoming Song**: muestra la siguiente canción de la cola junto a la que está sonando.
-
-> 💡 Se han dejado fuera a propósito *Song Stats*, *Feature Shuffle* (dependen de funciones de Spotify que ya no funcionan bien) y *Format Colors* (solo sirve para crear temas). Si los quieres, instálalos a mano desde el Marketplace.
+> 💡 La lista puede variar si los autores de esos repositorios añaden o quitan algo. Si algún plugin no se descarga, el programa te lo dice al terminar y puedes reintentarlo volviendo a abrirlo.
 
 ---
 
@@ -120,22 +97,43 @@ Añade el **icono de cada playlist** en el menú contextual de *Añadir a playli
 
 El instalador **respeta lo que ya tengas**:
 
-- Si **ya tenías plugins** configurados en Spicetify → **no se toca ninguno** y no se añade ninguno de la lista, aunque los marques.
-- Si **ya tenías un tema** puesto → **no se cambia**.
-- Si solo tenías el tema por defecto o ninguno → se instala *DefaultDynamic*.
-- Si usas el instalador sobre una instalación anterior de este mismo programa, **tus cambios se mantienen**: no te vuelve a poner lo que hayas quitado.
+- **Plugins:** los nuevos se **añaden** a los que ya tenías. No se borra ni se cambia ninguno.
+- **Tema:** solo se pone *DefaultDynamic* si **no tenías ya otro tema elegido**. Si usabas uno tuyo, se queda como estaba (el tema se descarga, pero no se activa).
+- Si no quieres que se instale algo, **quita su casilla** antes de pulsar **Instalar plugins**.
 
 ---
 
-## ➕ Añadir más plugins o cambiar el tema
+## ➕ Añadir más plugins o temas
 
-Todo se hace desde dentro de Spotify con el **Marketplace**:
+Tienes dos formas:
 
-1. Abre Spotify.
-2. En la barra lateral, busca **Marketplace**.
-3. Elige entre **Extensiones**, **Temas** o **Aplicaciones**, busca lo que quieras y pulsa **Instalar**.
-4. Para **cambiar de tema**: entra en la pestaña de temas, instala el que prefieras y se aplicará en lugar de DefaultDynamic.
-5. Para **quitar un plugin**: pestaña **Instalados** → desactívalo o desinstálalo.
+### 1. Pegar un enlace de GitHub en la propia aplicación
+
+En la parte de abajo de la ventana está el cuadro **"¿Quieres otro plugin o tema? Pega su enlace de GitHub"**:
+
+1. Copia la dirección de la página del plugin (empieza por `github.com`).
+2. Pulsa **Pegar** (o pégala tú en el cuadro).
+3. Pulsa **Instalar**. Se descarga y se activa solo.
+
+Qué enlaces funcionan:
+- El enlace a la **página del repositorio** de un plugin o tema.
+- El enlace directo a un **archivo `.js`** del plugin.
+- Plugins que publican su archivo `.js` en las **versiones (Releases)** del repositorio.
+
+Qué enlaces no funcionan (el programa te lo explica):
+- **Colecciones con muchos plugins:** pega el enlace directo al `.js` del que quieras.
+- **Aplicaciones del Marketplace:** instálalas desde el propio Marketplace de Spotify.
+
+> ⚠️ **Instala solo plugins de gente en la que confíes.** Un plugin es código que se ejecuta dentro de Spotify.
+
+> ℹ️ Para usar esta opción primero tiene que estar instalado Spicetify, es decir, hay que haber pulsado **Instalar plugins** al menos una vez.
+
+### 2. Desde el Marketplace de Spotify
+
+1. Abre Spotify y busca **Marketplace** en la barra lateral.
+2. Elige entre **Extensiones**, **Temas** o **Aplicaciones**, busca lo que quieras y pulsa **Instalar**.
+3. Para **cambiar de tema**, instala el que prefieras desde la pestaña de temas.
+4. Para **quitar un plugin**, ve a la pestaña **Instalados** y desactívalo o desinstálalo.
 
 ---
 
@@ -143,26 +141,12 @@ Todo se hace desde dentro de Spotify con el **Marketplace**:
 
 Spotify se actualiza solo y, al hacerlo, **puede borrar los plugins**. Es una limitación de Spicetify, no un fallo del instalador.
 
-### Reparación automática (recomendada)
-
-En la lista del instalador hay una casilla, **"Reparar solo tras actualizaciones de Spotify"**, marcada de serie. Si la dejas marcada:
-
-1. Se crea una pequeña tarea **oculta** que arranca con Windows (una entrada en `HKCU\...\Run`, sin permisos de administrador).
-2. Cada minuto comprueba si Spotify ha cambiado de versión.
-3. Si ha cambiado y **Spotify está cerrado**, vuelve a aplicar tus plugins y tema en segundo plano, sin ventanas.
-4. Si Spotify está **abierto** en ese momento, espera a que lo cierres para no cortarte la música. La próxima vez que lo abras, los plugins ya estarán.
+**Comprobación automática:** al terminar la instalación, el programa crea una tarea de Windows llamada **"Plugins Spotify - Comprobacion"**. Cada vez que **inicias sesión**, espera unos 20 segundos y ejecuta `spicetify apply` en segundo plano, sin ventanas, para volver a aplicar tus plugins y tema.
 
 **Limitaciones:**
-- Si Spotify se actualiza mientras lo usas, los plugins no vuelven hasta que lo cierras.
-- Gasta muy poco, pero es un proceso de PowerShell que está siempre en segundo plano.
-- Algunos antivirus pueden fijarse en un programa que se ejecuta al iniciar Windows. El código es público y puedes desactivarlo cuando quieras (abajo).
-- Si Spicetify no es compatible todavía con la nueva versión de Spotify, no habrá reparación que valga hasta que se actualice Spicetify. Tras tres intentos fallidos, deja de insistir con esa versión. El detalle queda en `%APPDATA%\PluginsParaSpotify\repair.log`.
-
-**Para desactivarla:** vuelve a abrir el programa, desmarca la casilla y pulsa **Instalar plugins** de nuevo, o usa **Quitar plugins y restaurar Spotify**, que también la elimina.
-
-### A mano
-
-Si prefieres no usar la reparación automática: vuelve a abrir `Plugins para Spotify.exe` y pulsa **Instalar plugins**. Se restaura todo en un par de minutos y se mantienen tus plugins y tema.
+- Si Spotify se actualiza mientras tienes el ordenador encendido, la reparación no se hace hasta el **siguiente inicio de sesión**.
+- Si Spicetify todavía no es compatible con la nueva versión de Spotify, no habrá reparación posible hasta que Spicetify se actualice.
+- Si ves que se han ido los plugins y la comprobación no los ha devuelto, **vuelve a abrir `Plugins.para.Spotify.exe` y pulsa Instalar plugins**. Se restaura todo en un par de minutos.
 
 ---
 
@@ -183,30 +167,33 @@ Prueba esto, por orden:
 2. Pulsa **Reintentar**.
 3. Si sigue fallando: desinstala Spotify, instálalo de nuevo desde spotify.com y vuelve a probar.
 
+**"¡Casi listo! Todo instalado salvo..."**
+Algún plugin no se ha podido descargar (el programa dice cuál). Vuelve a abrir la aplicación y pulsa **Instalar plugins** para reintentarlo, o añádelo con su enlace de GitHub.
+
 **Windows o el antivirus bloquea el programa**
 El programa no está firmado digitalmente, así que Windows SmartScreen o algunos antivirus pueden avisar. Más abajo, en [Avisos importantes](#-avisos-importantes), se explica por qué. El código es público y puedes revisarlo o [crear el .exe tú mismo](#-crear-el-exe-tú-mismo).
 
-**Falta algún plugin**
-Si una descarga falla, el instalador sigue con el resto. Puedes añadir el que falte desde el Marketplace. El detalle de lo ocurrido queda en el archivo `%TEMP%\sp_log.txt` (pégalo en la carpeta de Windows para abrirlo).
+Los detalles de lo ocurrido se guardan en `%TEMP%\sp_log.txt` (pega esa ruta en la barra del Explorador de archivos para abrirla).
 
 ---
 
 ## 🗑️ Desinstalar
 
-**Forma fácil:** abre `Plugins para Spotify.exe` y pulsa **Quitar plugins y restaurar Spotify** (abajo del todo). Te pide confirmación, deja Spotify como estaba, quita la reparación automática y borra Spicetify del ordenador.
-
-**A mano**, si lo prefieres:
+Para quitar los plugins y el tema y dejar Spotify como estaba, haz esto **en este orden**:
 
 1. Abre **PowerShell** y escribe:
    ```powershell
    & "$env:LOCALAPPDATA\spicetify\spicetify.exe" restore
    ```
-2. Si además quieres borrar Spicetify del todo, elimina estas carpetas:
+2. Quita la comprobación automática, también en PowerShell:
+   ```powershell
+   schtasks /Delete /TN "Plugins Spotify - Comprobacion" /F
+   ```
+3. Borra estas carpetas:
+   - `%LOCALAPPDATA%\PluginsSpotify`
    - `%LOCALAPPDATA%\spicetify`
    - `%APPDATA%\spicetify`
-   - `%APPDATA%\PluginsParaSpotify` (la reparación automática)
-3. Quita la entrada `PluginsParaSpotifyRepair` de `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` (por ejemplo con `Administrador de tareas → Inicio`).
-4. Borra `Plugins para Spotify.exe`.
+4. Borra `Plugins.para.Spotify.exe`.
 
 Spotify seguirá funcionando con normalidad.
 
@@ -216,10 +203,11 @@ Spotify seguirá funcionando con normalidad.
 
 - **No es un proyecto oficial.** No tiene relación con Spotify AB ni con el equipo de Spicetify. *Spotify* es una marca de sus propietarios.
 - **Úsalo bajo tu responsabilidad.** Modificar el cliente de Spotify no está contemplado por Spotify y las actualizaciones pueden romper los plugins. Aunque Spicetify es muy usado, no hay garantías.
-- **Sobre el bloqueo de anuncios:** el plugin *Adblockify* intenta eliminar anuncios, lo cual **va en contra de las condiciones de uso de Spotify**. Viene marcado de serie, pero puedes **desmarcarlo en la lista antes de instalar**, o desactivarlo después desde el Marketplace. Apoyar a los artistas con una cuenta Premium es siempre la mejor opción.
+- **Sobre el bloqueo de anuncios:** el plugin *Adblockify* intenta eliminar anuncios, lo cual **va en contra de las condiciones de uso de Spotify**. Viene marcado de serie, pero puedes **quitar su casilla antes de instalar**, o desactivarlo después desde el Marketplace. Apoyar a los artistas con una cuenta Premium es siempre la mejor opción.
+- **Plugins de terceros:** los plugins son código de otras personas que se ejecuta dentro de Spotify. Instala solo los de gente en la que confíes, sobre todo si los añades con un enlace.
 - **Aviso de Windows SmartScreen:** al abrir el `.exe` descargado puede aparecer *"Windows protegió su PC"* con *editor desconocido*. Es porque el programa no está firmado con un certificado de firma de código (que es de pago). No significa que sea peligroso: puedes revisar todo el código en este repositorio.
 - **Lo que descarga:** durante la instalación el programa baja archivos directamente de GitHub (Spicetify, su Marketplace y los repositorios de plugins listados arriba). Si alguno de esos proyectos cambia, el resultado también puede cambiar.
-- **Tarea en segundo plano:** la reparación automática es opcional y se puede quitar en cualquier momento. Si no la quieres, desmarca la casilla.
+- **Tarea al iniciar sesión:** la comprobación automática se crea siempre al terminar la instalación. Cómo quitarla está explicado en [Desinstalar](#-desinstalar).
 - **Solo Windows.** Las versiones de Mac y Linux no están soportadas.
 
 ---
@@ -254,15 +242,15 @@ Para quien tenga curiosidad:
 
 **Flujo de la instalación:**
 
-1. La ventana (HTA) guarda en la carpeta temporal tu selección (`sp_sel.txt`), un script `.cmd` y otro de PowerShell, y los ejecuta en segundo plano.
-2. El script comprueba la conexión, cierra Spotify si estaba abierto e instala Spicetify y el Marketplace con sus instaladores oficiales.
-3. El script de PowerShell lee la configuración de Spicetify (`config-xpui.ini`) para saber si ya tienes plugins o tema propios.
-4. Si no los tienes, descarga solo los plugins que has marcado en `%APPDATA%\spicetify\Extensions` y el tema en `%APPDATA%\spicetify\Themes\DefaultDynamic`, y los registra con `spicetify config`.
-5. Se ejecuta `spicetify backup apply` y se abre Spotify.
+1. La ventana (HTA) escribe en la carpeta temporal un script `.cmd` y otro de PowerShell (`sp_tools.ps1`) con tu selección, y los ejecuta en segundo plano.
+2. El script comprueba la conexión, abre Spotify una vez si es la primera vez (para que cree sus archivos), lo cierra e instala Spicetify y el Marketplace con sus instaladores oficiales.
+3. El script de PowerShell descarga cada plugin que has marcado en `%APPDATA%\spicetify\Extensions` y el tema en `%APPDATA%\spicetify\Themes\DefaultDynamic`, y los registra con `spicetify config`. El tema solo se activa si no tenías otro.
+4. Se ejecuta `spicetify backup apply` (con alternativas si falla) y se comprueba que el Marketplace ha quedado instalado.
+5. Se crea la tarea de inicio de sesión que vuelve a aplicar los cambios (`%LOCALAPPDATA%\PluginsSpotify`).
 
-6. Si has dejado marcada la reparación automática, se copia `repair.ps1` a `%APPDATA%\PluginsParaSpotify`, se registra en el inicio de Windows y se guarda una "huella" de Spotify (versión y tamaño/fecha de `xpui.spa`). Cuando esa huella cambia, ejecuta `spicetify backup apply`.
+Al añadir un plugin con un enlace, el mismo script lee el `manifest.json` del repositorio (o el archivo `.js` directo, o la última versión publicada), lo descarga, lo registra y vuelve a aplicar los cambios.
 
-La ventana va leyendo archivos de estado en `%TEMP%` para mostrar el progreso, y todo lo ocurrido se guarda en `%TEMP%\sp_log.txt`. El botón de restaurar ejecuta `spicetify restore` y, si sale bien, borra las carpetas de Spicetify.
+La ventana va leyendo archivos de estado en `%TEMP%` para mostrar el progreso, y todo lo ocurrido se guarda en `%TEMP%\sp_log.txt`.
 
 ---
 
@@ -272,10 +260,9 @@ Este proyecto no existiría sin el trabajo de otras personas:
 
 - [**Spicetify**](https://github.com/spicetify/cli) y su [Marketplace](https://github.com/spicetify/marketplace)
 - [**JulienMaille**](https://github.com/JulienMaille/spicetify-dynamic-theme) — tema DefaultDynamic
-- [**rxri**](https://github.com/rxri/spicetify-extensions) y [**CharlieS1103**](https://github.com/CharlieS1103) — colección de extensiones
-- [**daksh2k**](https://github.com/daksh2k/Spicetify-stuff) — extensiones de utilidad
-- [**qixing-jk**](https://github.com/qixing-jk/spicetify-playlist-labels) y [Scott Duffey](https://github.com/duffey) — Playlist Labels
+- [**rxri**](https://github.com/rxri/spicetify-extensions) — Adblockify
 - [**jeroentvb**](https://github.com/jeroentvb/spicetify-playlist-icons) — Playlist Icons
+- [**qixing-jk**](https://github.com/qixing-jk/spicetify-playlist-labels) — Playlist Labels
 - [**fl3xm3ist3r**](https://github.com/fl3xm3ist3r/spicetifyExtensions) — Upcoming Song
 
 Cada plugin y tema tiene su propia licencia, que puedes consultar en su repositorio.
