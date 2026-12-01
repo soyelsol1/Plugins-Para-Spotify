@@ -31,26 +31,40 @@
     -ms-user-select: none;
     cursor: default;
   }
-  .wrap { padding: 14px 30px 0 30px; text-align: center; }
+  .wrap { padding: 12px 30px 0 30px; text-align: center; }
+
+  .lang { position: absolute; top: 8px; right: 14px; font-size: 11px; color: #5f5f5f; }
+  .lang span { cursor: pointer; padding: 0 3px; }
+  .lang span.on { color: #1DB954; font-weight: 700; }
 
   .logo {
-    width: 52px; height: 52px; margin: 0 auto 6px auto;
+    width: 40px; height: 40px; margin: 0 auto 4px auto;
     border-radius: 50%; background: #1DB954;
-    color: #0b1a11; font-size: 29px; line-height: 52px;
+    color: #0b1a11; font-size: 22px; line-height: 40px;
     box-shadow: 0 6px 24px rgba(29,185,84,0.45);
   }
-  h1 { margin: 0; font-size: 25px; line-height: 30px; font-weight: 600; letter-spacing: 0.3px; }
-  .sub { margin: 2px 0 10px 0; font-size: 12px; line-height: 16px; color: #b3b3b3; }
+  h1 { margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; letter-spacing: 0.3px; }
+  .sub { margin: 2px 0 8px 0; font-size: 12px; line-height: 16px; color: #b3b3b3; }
+
+  /* pestanas */
+  .tabs { height: 32px; margin: 0 0 8px 0; font-size: 0; }
+  .tab {
+    display: inline-block; width: 49%; height: 30px; line-height: 30px; font-size: 13px;
+    color: #8f8f8f; border-bottom: 2px solid #2a2a2a; cursor: pointer;
+  }
+  .tab:hover { color: #ffffff; }
+  .tab.on { color: #ffffff; font-weight: 600; border-bottom-color: #1DB954; }
 
   .card {
     text-align: left; background: #181818; border: 1px solid #2a2a2a;
-    border-radius: 14px; padding: 8px 18px; margin-bottom: 10px;
+    border-radius: 14px; padding: 8px 18px; margin-bottom: 8px;
   }
   .cap { font-size: 12px; line-height: 18px; color: #8f8f8f; margin-bottom: 2px; }
 
   /* casillas */
   .grid { overflow: hidden; }
   .cb { position: relative; display: block; float: left; width: 50%; height: 26px; cursor: pointer; }
+  .cb.full { float: none; width: auto; }
   .cb input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
   .cb span { display: block; position: relative; padding-left: 26px; line-height: 26px; font-size: 13px; color: #e6e6e6; }
   .cb span:before {
@@ -64,19 +78,19 @@
   .cb input:disabled + span { opacity: 0.55; }
 
   /* pasos */
-  .step { height: 34px; overflow: hidden; }
+  .step { height: 30px; overflow: hidden; }
   .dot {
-    float: left; width: 26px; height: 26px; margin-top: 4px; border-radius: 50%;
-    background: #2a2a2a; color: #8a8a8a; text-align: center; line-height: 26px;
+    float: left; width: 24px; height: 24px; margin-top: 3px; border-radius: 50%;
+    background: #2a2a2a; color: #8a8a8a; text-align: center; line-height: 24px;
     font-size: 13px; font-weight: 600; position: relative;
   }
   .dot .chk, .dot .spin { display: none; }
-  .label { margin-left: 40px; line-height: 34px; font-size: 14px; color: #8a8a8a; }
+  .label { margin-left: 36px; line-height: 30px; font-size: 14px; color: #8a8a8a; }
 
   .step.active .dot { background: #1c3a28; }
   .step.active .num { display: none; }
   .step.active .spin {
-    display: block; position: absolute; left: 4px; top: 4px;
+    display: block; position: absolute; left: 3px; top: 3px;
     width: 12px; height: 12px; border: 3px solid rgba(29,185,84,0.25);
     border-top-color: #1DB954; border-radius: 50%;
     animation: spin 0.8s linear infinite;
@@ -93,24 +107,23 @@
 
   @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-  .barrow { height: 20px; margin-bottom: 8px; }
+  .barrow { height: 30px; margin-bottom: 4px; }
   .track {
-    float: left; width: 82%; height: 10px; margin-top: 5px;
+    width: 100%; height: 10px; margin: 2px 0 0 0;
     background: #2a2a2a; border-radius: 999px; overflow: hidden;
   }
   .fill {
-    width: 0%; height: 10px; border-radius: 999px;
+    width: 0%; height: 10px;
     background: linear-gradient(90deg, #1DB954, #4be584);
-    transition: width 0.5s ease;
   }
-  .pct { float: right; width: 14%; text-align: right; font-size: 14px; color: #b3b3b3; line-height: 20px; }
+  .pct { text-align: center; font-size: 12px; color: #b3b3b3; line-height: 16px; margin-top: 3px; }
 
-  .status { height: 38px; margin-bottom: 6px; overflow: hidden; font-size: 13px; line-height: 1.4; color: #d9d9d9; }
+  .status { height: 40px; margin-bottom: 6px; overflow: hidden; font-size: 13px; line-height: 1.4; color: #d9d9d9; }
   .status.ok { color: #4be584; font-weight: 600; }
   .status.err { color: #ff8c8c; }
 
   .btn {
-    display: block; width: 100%; height: 48px; border: 0; border-radius: 999px; margin-bottom: 14px;
+    display: block; width: 100%; height: 46px; border: 0; border-radius: 999px; margin-bottom: 10px;
     background: #1DB954; color: #0b1a11; font-family: inherit; font-size: 17px;
     font-weight: 700; cursor: pointer; outline: none;
     box-shadow: 0 6px 20px rgba(29,185,84,0.35);
@@ -118,6 +131,16 @@
   .btn:hover { background: #1ed760; }
   .btn:active { background: #17a34a; }
   .btn.busy, .btn.busy:hover { background: #2a2a2a; color: #8a8a8a; box-shadow: none; cursor: default; }
+  .btn.cancel, .btn.cancel:hover { background: #2a2a2a; color: #ff8c8c; box-shadow: none; cursor: pointer; }
+  .btn.cancel:hover { background: #343434; }
+
+  .btn2 {
+    display: block; width: 100%; height: 38px; border: 1px solid #5a2f2f; border-radius: 999px; margin-bottom: 10px;
+    background: transparent; color: #ff8c8c; font-family: inherit; font-size: 14px;
+    cursor: pointer; outline: none;
+  }
+  .btn2:hover { background: #2a1a1a; }
+  .btn2.off, .btn2.off:hover { color: #6a5a5a; border-color: #3a3030; background: transparent; cursor: default; }
 
   /* enlace de GitHub */
   .lbl { font-size: 12.5px; line-height: 16px; color: #b3b3b3; margin: 0 0 6px 2px; }
@@ -138,51 +161,136 @@
   .mini.go { right: 5px; background: #1DB954; color: #0b1a11; font-weight: 700; }
   .mini.go:hover { background: #1ed760; }
   .mini.busy, .mini.busy:hover { background: #2a2a2a; color: #7a7a7a; cursor: default; }
+  .mini.go.cancel, .mini.go.cancel:hover { background: #3a2a2a; color: #ff8c8c; cursor: pointer; font-weight: 600; }
   .lstatus { height: 30px; margin-top: 6px; overflow: hidden; font-size: 12px; line-height: 15px; color: #8f8f8f; }
   .lstatus.ok { color: #4be584; }
   .lstatus.err { color: #ff8c8c; }
+  .lstatus.warn { color: #e6e6e6; }
+  #picker {
+    display: none; position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 100;
+    box-sizing: border-box; padding: 24px 30px 0 30px; text-align: center;
+    background: #121212; background: linear-gradient(160deg, #11261a 0%, #121212 55%);
+  }
+  #picker h1 { font-size: 22px; }
+  .pkcap { overflow: hidden; }
+  .pkcap .lnk { float: right; color: #4be584; cursor: pointer; }
+  .pkcap .lnk:hover { color: #7af0a5; }
+  .hl { color: #ffd37a; background: #3a3016; font-size: 15px; font-weight: 700; border-radius: 6px; padding: 0 6px; }
+
+  /* gestor de plugins */
+  .plist { max-height: 210px; overflow-y: auto; overflow-x: hidden; -ms-overflow-style: none; }
+  .sbwrap { position: relative; }
+  .sbtrack { display: none; position: absolute; top: 0; bottom: 0; right: -13px; width: 6px; border-radius: 6px; background: #222222; }
+  .sbthumb { position: absolute; left: 0; top: 0; width: 6px; height: 30px; border-radius: 6px; background: #4a4a4a; cursor: pointer; }
+  .sbthumb:hover, .sbthumb.on { background: #1DB954; }
+  .empty { padding: 14px 0; font-size: 13px; color: #8f8f8f; text-align: center; }
+  .prow { position: relative; height: 30px; }
+  .prow .rcb { display: block; position: relative; margin-right: 36px; height: 30px; cursor: pointer; }
+  .prow .rcb input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
+  .prow .rcb span { display: block; position: relative; padding-left: 26px; line-height: 30px; font-size: 13px; color: #e6e6e6; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .prow .rcb span:before {
+    content: ""; position: absolute; left: 0; top: 7px; width: 14px; height: 14px;
+    border: 2px solid #4a4a4a; border-radius: 5px; background: #1f1f1f;
+  }
+  .prow .rcb input:checked + span:before { background: #1DB954; border-color: #1DB954; }
+  .prow .rcb input:checked + span:after {
+    content: "\2713"; position: absolute; left: 4px; top: 2px; font-size: 12px; font-weight: 700; color: #0b1a11;
+  }
+  .prow .rcb input:disabled + span { opacity: 0.55; }
+  .prow.chg .rcb span { color: #ffd37a; }
+  .prow.del .rcb span { color: #7a7a7a; text-decoration: line-through; }
+  .prow .x {
+    position: absolute; right: 0; top: 3px; width: 26px; height: 24px; line-height: 24px; text-align: center;
+    border-radius: 8px; color: #8f8f8f; font-size: 13px; cursor: pointer;
+  }
+  .prow .x:hover { background: #2a2a2a; color: #ff8c8c; }
+  .prow.del .x:hover { color: #4be584; }
+  .tag { font-size: 10px; color: #8f8f8f; border: 1px solid #3a3a3a; border-radius: 6px; padding: 0 5px; margin-left: 6px; }
+  .btn3 {
+    display: block; width: 100%; height: 40px; border: 1px solid #1a6b36; border-radius: 999px; margin-bottom: 6px;
+    background: transparent; color: #4be584; font-family: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; outline: none;
+  }
+  .btn3:hover { background: #12261a; }
+  .hint { font-size: 11.5px; line-height: 15px; color: #8f8f8f; text-align: center; margin: 0 6px; }
 </style>
 </head>
 <body>
+<div class="lang"><span id="lgES" onclick="setLang('es')">ES</span>|<span id="lgEN" onclick="setLang('en')">EN</span></div>
 <div class="wrap">
   <div class="logo">&#9835;</div>
-  <h1>Plugins para Spotify</h1>
-  <p class="sub">Instala Spicetify y tus plugins con un solo clic</p>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
 
-  <div class="card">
-    <div class="cap">Se instalar&aacute; esto (puedes quitar lo que no quieras):</div>
-    <div class="grid">
-      <label class="cb"><input type="checkbox" id="cbRxri" checked="checked" /><span>Adblockify</span></label>
-      <label class="cb"><input type="checkbox" id="cbIcons" checked="checked" /><span>Playlist Icons</span></label>
-      <label class="cb"><input type="checkbox" id="cbLabels" checked="checked" /><span>Playlist Labels</span></label>
-      <label class="cb"><input type="checkbox" id="cbFlex" checked="checked" /><span>Upcoming Song</span></label>
-      <label class="cb"><input type="checkbox" id="cbTheme" checked="checked" /><span>Tema DefaultDynamic</span></label>
+  <div class="tabs"><div class="tab on" id="tab1" onclick="showTab(1)" data-t="tab1"></div><div class="tab" id="tab2" onclick="showTab(2)" data-t="tab2"></div></div>
+
+  <!-- ====== PAGINA 1: INSTALAR ====== -->
+  <div id="page1">
+    <div class="card">
+      <div class="cap" data-t="cap"></div>
+      <div class="grid">
+        <label class="cb"><input type="checkbox" id="cbRxri" checked="checked" /><span>Adblockify</span></label>
+        <label class="cb"><input type="checkbox" id="cbIcons" checked="checked" /><span>Playlist Icons</span></label>
+        <label class="cb"><input type="checkbox" id="cbLabels" checked="checked" /><span>Playlist Labels</span></label>
+        <label class="cb"><input type="checkbox" id="cbFlex" checked="checked" /><span>Upcoming Song</span></label>
+        <label class="cb"><input type="checkbox" id="cbTheme" checked="checked" /><span data-t="cbTheme"></span></label>
+        <label class="cb"><input type="checkbox" id="cbBlock" /><span data-t="cbBlock"></span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step" id="s1"><div class="dot"><span class="num">1</span><span class="chk">&#10003;</span><span class="spin"></span></div><div class="label" data-t="s1"></div></div>
+      <div class="step" id="s2"><div class="dot"><span class="num">2</span><span class="chk">&#10003;</span><span class="spin"></span></div><div class="label" data-t="s2"></div></div>
+      <div class="step" id="s3"><div class="dot"><span class="num">3</span><span class="chk">&#10003;</span><span class="spin"></span></div><div class="label" data-t="s3"></div></div>
+    </div>
+
+    <div class="barrow">
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <div class="pct" id="pct">0%</div>
+    </div>
+
+    <div class="status" id="status1"></div>
+    <button class="btn" id="btnMain" onclick="onMain()"></button>
+
+    <div class="card">
+      <div class="lbl" data-t="addLbl"></div>
+      <div class="inrow">
+        <input class="url" id="urlIn" oninput="onUrlEdit()" type="text" />
+        <div class="mini paste" id="btnPaste" onclick="pasteUrl()" data-t="paste"></div>
+        <div class="mini go" id="btnAdd" onclick="onAdd()"></div>
+      </div>
+      <div class="lstatus" id="status2"></div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="step" id="s1"><div class="dot"><span class="num">1</span><span class="chk">&#10003;</span><span class="spin"></span></div><div class="label">Preparando Spotify</div></div>
-    <div class="step" id="s2"><div class="dot"><span class="num">2</span><span class="chk">&#10003;</span><span class="spin"></span></div><div class="label">Descargando e instalando Spicetify</div></div>
-    <div class="step" id="s3"><div class="dot"><span class="num">3</span><span class="chk">&#10003;</span><span class="spin"></span></div><div class="label">Activando los plugins</div></div>
-  </div>
-
-  <div class="barrow">
-    <div class="track"><div class="fill" id="fill"></div></div>
-    <div class="pct" id="pct">0%</div>
-  </div>
-
-  <div class="status" id="status1">Pulsa el bot&oacute;n para empezar. Tarda un par de minutos.</div>
-  <button class="btn" id="btnMain" onclick="onMain()">Instalar plugins</button>
-
-  <div class="card">
-    <div class="lbl">&iquest;Quieres otro plugin o tema? Pega su enlace de GitHub:</div>
-    <div class="inrow">
-      <input class="url" id="urlIn" type="text" placeholder="https://github.com/usuario/plugin" />
-      <div class="mini paste" id="btnPaste" onclick="pasteUrl()">Pegar</div>
-      <div class="mini go" id="btnAdd" onclick="onAdd()">Instalar</div>
+  <!-- ====== PAGINA 2: MIS PLUGINS ====== -->
+  <div id="page2" style="display:none">
+    <div class="card">
+      <div class="cap" data-t="mgrCap"></div>
+      <div class="plist" id="plist"></div>
     </div>
-    <div class="lstatus" id="status2">Se descarga y se activa solo. Instala solo plugins de gente en la que conf&iacute;es.</div>
+    <div class="card">
+      <div class="grid">
+        <label class="cb full"><input type="checkbox" id="cbBlk2" onclick="onBlk(this.checked)" /><span data-t="mgrUpd"></span></label>
+      </div>
+    </div>
+    <div class="status" id="status3"></div>
+    <button class="btn" id="btnApply" onclick="onApply()"></button>
+    <button class="btn2" id="btnUn" onclick="onUninstall()"></button>
+    <button class="btn3" id="btnExplore" onclick="openExplore()" data-t="mgrExplore"></button>
+    <div class="hint" data-t="mgrExploreHint"></div>
   </div>
+</div>
+
+<div id="picker">
+  <h1 data-t="pickTitle"></h1>
+  <p class="sub" data-t="pickSub"></p>
+  <div class="card">
+    <div class="cap pkcap"><span class="lnk" id="pkToggle" onclick="pickAllToggle()"></span><span id="pkCount"></span></div>
+    <div class="plist" id="pkList" style="max-height: 330px;"></div>
+  </div>
+  <button class="btn" id="pkGo" onclick="pickGo()"></button>
+  <button class="btn2" id="pkCancel" onclick="pickCancel()" data-t="btnCancelS"></button>
 </div>
 
 <script type="text/plain" id="cmdsrc">
@@ -196,12 +304,13 @@ set "MKT=%SPDIR%\Apps\marketplace"
 set "PATH=%LOCALAPPDATA%\spicetify;%PATH%"
 set "PSB=[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $ProgressPreference='SilentlyContinue';"
 
->"%T%\sp_step.txt" echo 1
+>"%T%\sp_step.txt" echo 3^|net
 call :checknet
 if errorlevel 1 ( ping -n 4 127.0.0.1 >nul & call :checknet )
 if errorlevel 1 ( ping -n 6 127.0.0.1 >nul & call :checknet )
 if errorlevel 1 goto :nonet
 
+>"%T%\sp_step.txt" echo 8^|prep
 if not exist "%SPDIR%\prefs" (
   start "" "%SPDIR%\Spotify.exe"
   for /l %%i in (1,1,40) do if not exist "%SPDIR%\prefs" ping -n 2 127.0.0.1 >nul
@@ -209,42 +318,50 @@ if not exist "%SPDIR%\prefs" (
 )
 call :killspotify
 
->"%T%\sp_step.txt" echo 2
-call :installcli
+>"%T%\sp_step.txt" echo 18^|cli
+if not exist "%SPICE%" call :installcli
+if not exist "%SPICE%" ( ping -n 3 127.0.0.1 >nul & call :installcli )
 if not exist "%SPICE%" ( ping -n 5 127.0.0.1 >nul & call :installcli )
-if not exist "%SPICE%" ( ping -n 8 127.0.0.1 >nul & call :installcli )
 if not exist "%SPICE%" goto :fail
+>"%T%\sp_step.txt" echo 38^|mkt
 if not exist "%APPDATA%\spicetify\CustomApps\marketplace" call :installmkt
 call :killspotify
 
->"%T%\sp_step.txt" echo 3
+>"%T%\sp_step.txt" echo 45^|plug
 del "%T%\sp_warn.txt" >nul 2>&1
 powershell -NoProfile -ExecutionPolicy Bypass -File "%T%\sp_tools.ps1" -Action preset >>"%LOG%" 2>&1
 call :killspotify
 
->"%T%\sp_step.txt" echo 4
+>"%T%\sp_step.txt" echo 82^|cfg
 set "OK=0"
 "%SPICE%" config custom_apps marketplace >>"%LOG%" 2>&1
-"%SPICE%" config inject_css 1 replace_colors 1 >>"%LOG%" 2>&1
+"%SPICE%" config inject_css 1 replace_colors 1 check_spicetify_update 0 >>"%LOG%" 2>&1
+>"%T%\sp_step.txt" echo 88^|apply
+"%SPICE%" apply >>"%LOG%" 2>&1
+if not errorlevel 1 set "OK=1"
+if "%OK%"=="1" goto :verify
+call :killspotify
 "%SPICE%" backup apply >>"%LOG%" 2>&1
 if not errorlevel 1 set "OK=1"
 if "%OK%"=="1" goto :verify
 call :killspotify
 "%SPICE%" restore backup apply >>"%LOG%" 2>&1
 if not errorlevel 1 set "OK=1"
-if "%OK%"=="1" goto :verify
-call :killspotify
-"%SPICE%" apply >>"%LOG%" 2>&1
-if not errorlevel 1 set "OK=1"
+call :checkmkt
+rem Si Spicetify dio error solo por avisos (p. ej. limite de GitHub) pero ya esta aplicado, vale
+if not "%OK%"=="1" if "%MK%"=="1" set "OK=1"
 
 :verify
-if exist "%MKT%" if "%OK%"=="1" goto :success
+>"%T%\sp_step.txt" echo 96^|verify
+if "%MK%"=="1" if "%OK%"=="1" goto :success
 if "%OK%"=="1" call :installmkt
 call :killspotify
-if exist "%MKT%" if "%OK%"=="1" goto :success
+call :checkmkt
+if "%MK%"=="1" if "%OK%"=="1" goto :success
 goto :fail
 
 :success
+powershell -NoProfile -ExecutionPolicy Bypass -File "%T%\sp_tools.ps1" -Action stamp >>"%LOG%" 2>&1
 >"%T%\sp_done.txt" echo OK
 exit /b 0
 
@@ -257,12 +374,19 @@ exit /b 1
 exit /b 1
 
 :checknet
-powershell -NoProfile -ExecutionPolicy Bypass -Command "%PSB% try { $r = Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/spicetify/cli/main/install.ps1' -TimeoutSec 20; if ($r.StatusCode -eq 200) { exit 0 } else { exit 1 } } catch { exit 1 }" >nul 2>&1
+powershell -NoProfile -ExecutionPolicy Bypass -Command "%PSB% try { $r = Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/spicetify/cli/main/install.ps1' -TimeoutSec 10; if ($r.StatusCode -eq 200) { exit 0 } else { exit 1 } } catch { exit 1 }" >nul 2>&1
 exit /b %errorlevel%
+
+:checkmkt
+set "MK=0"
+if exist "%MKT%" set "MK=1"
+if exist "%SPDIR%\Apps\xpui\marketplace" set "MK=1"
+if exist "%APPDATA%\spicetify\CustomApps\marketplace\manifest.json" set "MK=1"
+exit /b 0
 
 :killspotify
 taskkill /f /im Spotify.exe >nul 2>&1
-ping -n 3 127.0.0.1 >nul
+ping -n 2 127.0.0.1 >nul
 exit /b 0
 
 :installcli
@@ -285,20 +409,58 @@ $F_STEP = Join-Path $T 'sp_step.txt'
 $F_DONE = Join-Path $T 'sp_done.txt'
 $F_WARN = Join-Path $T 'sp_warn.txt'
 $F_ARG  = Join-Path $T 'sp_arg.txt'
+$F_LIST = Join-Path $T 'sp_list.txt'
 $SPICE  = Join-Path $env:LOCALAPPDATA 'spicetify\spicetify.exe'
 $CFG    = Join-Path $env:APPDATA 'spicetify'
 $EXTDIR = Join-Path $CFG 'Extensions'
 $THEMES = Join-Path $CFG 'Themes'
+$SPOTIFY_EXE = Join-Path $env:APPDATA 'Spotify\Spotify.exe'
+$UPD    = Join-Path $env:LOCALAPPDATA 'Spotify\Update'
+$STATE  = Join-Path $env:LOCALAPPDATA 'PluginsSpotify'
 $UA     = 'spotify-plugin-installer'
 
-function Say([string]$m) { Set-Content -Path $F_STEP -Value $m -Encoding ASCII }
-function Finish([string]$s) { Set-Content -Path $F_DONE -Value $s -Encoding ASCII }
+$script:Pct = 0
+$script:Done = 0
+$script:Total = 1
+
 function Clean([string]$s) { return (($s -replace '[^\x20-\x7E]', '?') -replace '[|\r\n]+', ' ') }
+function Say([string]$k, [string]$d = '') { Set-Content -Path $F_STEP -Value (([string]$script:Pct) + '|' + $k + '|' + (Clean $d)) -Encoding ASCII }
+function Finish([string]$s) { Set-Content -Path $F_DONE -Value $s -Encoding ASCII }
 function Spice { & $SPICE @args | Out-Null }
+function Step-Done { $script:Done++; $script:Pct = [int](45 + (35 * $script:Done / $script:Total)) }
 
 function Stop-Spotify {
   Get-Process -Name Spotify -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-  Start-Sleep -Seconds 2
+  Start-Sleep -Milliseconds 800
+}
+
+# Guarda la version de Spotify con la que se aplicaron los plugins
+function Stamp {
+  try {
+    $v = [string](Get-Item $SPOTIFY_EXE).VersionInfo.FileVersion
+    if (-not (Test-Path $STATE)) { New-Item -ItemType Directory -Force -Path $STATE | Out-Null }
+    Set-Content -Path (Join-Path $STATE 'applied.txt') -Value $v -Encoding ASCII
+  } catch {}
+}
+
+function Block-Updates {
+  try {
+    if (Test-Path $UPD) {
+      & icacls $UPD /remove:d $env:USERNAME 2>$null | Out-Null
+      Remove-Item -Recurse -Force $UPD -ErrorAction SilentlyContinue
+    }
+    New-Item -ItemType File -Path $UPD -Force | Out-Null
+    & icacls $UPD /deny ($env:USERNAME + ':(W,D)') 2>$null | Out-Null
+  } catch {}
+}
+
+function Allow-Updates {
+  try {
+    if (Test-Path $UPD) {
+      & icacls $UPD /remove:d $env:USERNAME 2>$null | Out-Null
+      Remove-Item -Recurse -Force $UPD -ErrorAction SilentlyContinue
+    }
+  } catch {}
 }
 
 function Get-File([string]$Url, [string]$Dest) {
@@ -315,7 +477,7 @@ function Get-File([string]$Url, [string]$Dest) {
     } catch {
       $resp = $_.Exception.Response
       if ($resp -and ([int]$resp.StatusCode -eq 404)) { break }
-      Start-Sleep -Seconds 2
+      Start-Sleep -Milliseconds 800
     }
   }
   if (Test-Path $tmp) { Remove-Item -Force $tmp -ErrorAction SilentlyContinue }
@@ -336,15 +498,22 @@ function Get-Any([string]$Owner, [string]$Repo, [string[]]$Branches, [string]$Re
 }
 
 function Do-Apply {
+  $ok = $false
   Stop-Spotify
   & $SPICE apply | Out-Null
-  if ($LASTEXITCODE -eq 0) { return $true }
-  Stop-Spotify
-  & $SPICE backup apply | Out-Null
-  if ($LASTEXITCODE -eq 0) { return $true }
-  Stop-Spotify
-  & $SPICE restore backup apply | Out-Null
-  return ($LASTEXITCODE -eq 0)
+  if ($LASTEXITCODE -eq 0) { $ok = $true }
+  if (-not $ok) {
+    Stop-Spotify
+    & $SPICE backup apply | Out-Null
+    if ($LASTEXITCODE -eq 0) { $ok = $true }
+  }
+  if (-not $ok) {
+    Stop-Spotify
+    & $SPICE restore backup apply | Out-Null
+    if ($LASTEXITCODE -eq 0) { $ok = $true }
+  }
+  if ($ok) { Stamp }
+  return $ok
 }
 
 function Set-Theme([string]$name) {
@@ -397,8 +566,10 @@ function Install-Dynamic([bool]$Activate) {
 }
 
 # Lee el manifest.json de un repositorio (formato del Marketplace) e instala lo que lista
-function Install-FromManifest([string]$Owner, [string]$Repo, [string[]]$Hints, [int]$Max, [bool]$ActivateTheme) {
-  $res = @{ Installed = @(); Failed = 0; Skipped = $false; Many = $false; Found = $false }
+function ListClean([string]$x) { return (($x -replace '[|\r\n\t]+', ' ').Trim()) }
+
+function Install-FromManifest([string]$Owner, [string]$Repo, [string[]]$Hints, [int]$Max, [bool]$ActivateTheme, [string]$Mode = 'all', [int[]]$Pick = @()) {
+  $res = @{ Installed = @(); Failed = 0; Skipped = $false; Many = $false; Found = $false; Count = 0 }
   $cands = @()
   foreach ($h in $Hints) { if ($h) { $cands += $h } }
   $cands += 'main'
@@ -416,18 +587,43 @@ function Install-FromManifest([string]$Owner, [string]$Repo, [string[]]$Hints, [
   }
   if (-not $items) { return $res }
   $res.Found = $true
-  if ($items.Count -gt $Max) { $res.Many = $true; return $res }
+  foreach ($it in $items) { if ($it.subfiles -or $it.subfiles_extension) { $res.Skipped = $true } }
+  $inst = @($items | Where-Object { ($_.usercss -or ($_.main -and (([string]$_.main) -match '\.js$'))) -and (-not ($_.subfiles -or $_.subfiles_extension)) })
+  $res.Count = $inst.Count
+  if ($Mode -eq 'all' -and $inst.Count -gt $Max) { $res.Many = $true; return $res }
+
+  # Con 2 o mas plugins: guarda la lista para que el usuario elija
+  if ($Mode -eq 'auto' -and $inst.Count -ge 2) {
+    $lines = @()
+    foreach ($it in $inst) {
+      $ty = 'ext'
+      $nm = [string]$it.name
+      if ($it.usercss) { $ty = 'theme' }
+      if ($nm -eq '') { if ($it.usercss) { $nm = Split-Path ([string]$it.usercss) -Leaf } else { $nm = Split-Path ([string]$it.main) -Leaf } }
+      $ds = ListClean ([string]$it.description)
+      if ($ds.Length -gt 110) { $ds = $ds.Substring(0, 110) }
+      $lines += ($ty + '|' + (ListClean $nm) + '|' + $ds)
+    }
+    Set-Content -Path $F_LIST -Value $lines -Encoding Unicode
+    $res.Many = $true
+    return $res
+  }
+
+  $todo = @()
+  for ($n = 0; $n -lt $inst.Count; $n++) {
+    if (($Mode -eq 'pick') -and ($Pick -notcontains $n)) { continue }
+    $todo += $inst[$n]
+  }
 
   $themeSet = $false
-  foreach ($it in $items) {
+  foreach ($it in $todo) {
     $ib = @($mb)
     if ($it.branch) { $ib = @([string]$it.branch) }
-    if ($it.subfiles -or $it.subfiles_extension) { $res.Skipped = $true; continue }
 
     if ($it.usercss) {
       $tname = ([string]$it.name) -replace '[^A-Za-z0-9_-]', ''
       if ($tname -eq '') { $tname = $Repo -replace '[^A-Za-z0-9_-]', '' }
-      Say ('Instalando el tema ' + (Clean $tname) + '...')
+      Say 'theme' $tname
       $tdir = Join-Path $THEMES $tname
       $ok = Get-Any $Owner $Repo $ib ([string]$it.usercss) (Join-Path $tdir 'user.css')
       if ($ok -and $it.schemes) { [void](Get-Any $Owner $Repo $ib ([string]$it.schemes) (Join-Path $tdir 'color.ini')) }
@@ -447,7 +643,7 @@ function Install-FromManifest([string]$Owner, [string]$Repo, [string[]]$Hints, [
     elseif ($it.main -and (([string]$it.main) -match '\.js$')) {
       $main = [string]$it.main
       $leaf = Split-Path $main -Leaf
-      Say ('Descargando ' + (Clean $leaf) + '...')
+      Say 'dl' $leaf
       $ok = Get-Any $Owner $Repo $ib $main (Join-Path $EXTDIR $leaf)
       if ($ok) {
         Spice config extensions $leaf
@@ -458,6 +654,81 @@ function Install-FromManifest([string]$Owner, [string]$Repo, [string[]]$Hints, [
     }
   }
   return $res
+}
+
+# ---------------------------------------------------------------
+if ($Action -eq 'stamp') { Stamp; exit 0 }
+
+# ---------------------------------------------------------------
+if ($Action -eq 'uninstall') {
+  Say 'u1'
+  Stop-Spotify
+  if (Test-Path $SPICE) { & $SPICE restore | Out-Null }
+  Stop-Spotify
+  Say 'u2'
+  & schtasks /Delete /TN 'Plugins Spotify - Comprobacion' /F 2>$null | Out-Null
+  Allow-Updates
+  $gone = @(
+    (Join-Path $env:APPDATA 'Spotify\Apps\marketplace'),
+    $STATE,
+    $CFG,
+    (Join-Path $env:LOCALAPPDATA 'spicetify')
+  )
+  foreach ($p in $gone) {
+    if (Test-Path $p) { Remove-Item -Recurse -Force $p -ErrorAction SilentlyContinue }
+  }
+  Finish 'OK'
+  exit 0
+}
+
+# ---------------------------------------------------------------
+if ($Action -eq 'manage') {
+  $lines = @()
+  try { $lines = @(Get-Content -Path $F_ARG) } catch {}
+  $needApply = $false
+  foreach ($ln in $lines) {
+    $ln = ([string]$ln).Trim()
+    if ($ln -eq '') { continue }
+    $pp = $ln.Split('|', 2)
+    $op = $pp[0]
+    $nm = ''
+    if ($pp.Count -gt 1) { $nm = Split-Path ([string]$pp[1]) -Leaf }
+    if ($op -eq 'block') { Say 'upd'; Block-Updates; continue }
+    if ($op -eq 'allow') { Say 'upd'; Allow-Updates; continue }
+    if ($op -like 'app*') {
+      if ($nm -notmatch '^[A-Za-z0-9._-]+$') { continue }
+      if (-not (Test-Path $SPICE)) { Finish 'FAIL|nospicetify'; exit 0 }
+      if ($op -eq 'appenable') {
+        Spice config custom_apps $nm
+      } elseif ($op -eq 'appdisable') {
+        Spice config custom_apps ($nm + '-')
+      } elseif ($op -eq 'appremove') {
+        Spice config custom_apps ($nm + '-')
+        Remove-Item -Recurse -Force (Join-Path (Join-Path $CFG 'CustomApps') $nm) -ErrorAction SilentlyContinue
+      }
+      $needApply = $true
+      continue
+    }
+    if ($nm -notmatch '\.js$') { continue }
+    if (-not (Test-Path $SPICE)) { Finish 'FAIL|nospicetify'; exit 0 }
+    if ($op -eq 'enable') {
+      Spice config extensions $nm
+      $needApply = $true
+    } elseif ($op -eq 'disable') {
+      Spice config extensions ($nm + '-')
+      $needApply = $true
+    } elseif ($op -eq 'remove') {
+      Spice config extensions ($nm + '-')
+      Remove-Item -Force (Join-Path $EXTDIR $nm) -ErrorAction SilentlyContinue
+      $needApply = $true
+    }
+  }
+  if ($needApply) {
+    Say 'mapply'
+    if (-not (Do-Apply)) { Finish 'FAIL|apply'; exit 0 }
+  }
+  Finish 'OK'
+  exit 0
 }
 
 if (-not (Test-Path $SPICE)) {
@@ -472,6 +743,14 @@ if ($Action -eq 'preset') {
     $raw = (Get-Content -Path $F_ARG -Raw).Trim()
     if ($raw -ne '') { $sel = $raw.Split(',') }
   } catch {}
+
+  $script:Total = 0
+  foreach ($k in @('rxri', 'icons', 'labels', 'flex', 'theme', 'block')) {
+    if ($sel -contains $k) { $script:Total++ }
+  }
+  if ($script:Total -lt 1) { $script:Total = 1 }
+  $script:Done = 0
+  $script:Pct = 45
 
   $groups = @{
     rxri = @(
@@ -489,12 +768,15 @@ if ($Action -eq 'preset') {
   foreach ($k in @('rxri', 'icons', 'labels')) {
     if ($sel -contains $k) {
       foreach ($e in $groups[$k]) {
+        Say 'dl' $e.n
         if (-not (Install-Ext $e)) { $failed += $e.n }
       }
+      Step-Done
     }
   }
 
   if ($sel -contains 'flex') {
+    Say 'dl' 'Upcoming Song'
     $r = Install-FromManifest 'fl3xm3ist3r' 'spicetifyExtensions' @('master') 20 $false
     if ($r -is [array]) { $r = $r[-1] }
     $count = 0
@@ -504,15 +786,24 @@ if ($Action -eq 'preset') {
       $e = @{ n = 'Upcoming Song'; o = 'fl3xm3ist3r'; r = 'spicetifyExtensions'; b = @('master', 'main'); p = 'upcomingSong/upcomingSong.js' }
       if (-not (Install-Ext $e)) { $failed += 'Upcoming Song' }
     }
+    Step-Done
   }
 
   if ($sel -contains 'theme') {
+    Say 'theme' 'DefaultDynamic'
     # Solo se pone por defecto si la persona no tiene ya otro tema elegido
     $cur = ''
     try { $cur = (& $SPICE config current_theme 2>$null | Out-String) } catch {}
     $cur = ($cur -replace '\x1b\[[0-9;]*m', '').Trim()
     $activate = ($cur -eq '' -or $cur -eq 'SpicetifyDefault' -or $cur -eq 'marketplace' -or $cur -eq 'DefaultDynamic')
-    if (-not (Install-Dynamic $activate)) { $failed += 'Tema DefaultDynamic' }
+    if (-not (Install-Dynamic $activate)) { $failed += 'DefaultDynamic' }
+    Step-Done
+  }
+
+  if ($sel -contains 'block') {
+    Say 'upd'
+    Block-Updates
+    Step-Done
   }
 
   if (Test-Path $F_WARN) { Remove-Item -Force $F_WARN -ErrorAction SilentlyContinue }
@@ -523,7 +814,18 @@ if ($Action -eq 'preset') {
 # ---------------------------------------------------------------
 if ($Action -eq 'add') {
   $url = ''
-  try { $url = (Get-Content -Path $F_ARG -Raw).Trim() } catch {}
+  $mode = 'auto'
+  $pickIdx = @()
+  try {
+    $argLines = @(Get-Content -Path $F_ARG)
+    $url = ([string]$argLines[0]).Trim()
+    foreach ($al in $argLines) {
+      if (([string]$al) -match '^pick:(.*)$') {
+        $mode = 'pick'
+        $pickIdx = @($Matches[1].Split(',') | Where-Object { $_ -match '^\d+$' } | ForEach-Object { [int]$_ })
+      }
+    }
+  } catch {}
   $m = [regex]::Match($url, '^(?:https?://)?(?:www\.)?(github\.com|raw\.githubusercontent\.com)/([^/\s]+)/([^/\s#?]+)(?:/([^\s#?]*))?')
   if (-not $m.Success) { Finish 'FAIL|badurl'; exit 0 }
 
@@ -551,7 +853,7 @@ if ($Action -eq 'add') {
 
   if ($isFile) {
     if ($path -notmatch '\.js$') { Finish 'FAIL|nothing'; exit 0 }
-    Say 'Descargando el plugin...'
+    Say 'fetch'
     $leaf = Split-Path $path -Leaf
     if (Get-Raw $owner $repo @($branch) $path (Join-Path $EXTDIR $leaf)) {
       Spice config extensions $leaf
@@ -560,16 +862,16 @@ if ($Action -eq 'add') {
       $failedDl++
     }
   } else {
-    Say 'Buscando el plugin en GitHub...'
-    $res = Install-FromManifest $owner $repo @($branch) 6 $true
+    Say 'find'
+    $res = Install-FromManifest $owner $repo @($branch) 100000 $true $mode $pickIdx
     if ($res -is [array]) { $res = $res[-1] }
-    if ($res.Many) { Finish 'FAIL|many'; exit 0 }
+    if ($res.Many) { Finish ('ASK|' + [string]$res.Count); exit 0 }
     $installed = @($res.Installed)
     $failedDl = [int]$res.Failed
     $skippedApp = [bool]$res.Skipped
 
     if (($installed.Count -eq 0) -and (-not $res.Found)) {
-      Say 'Buscando en las versiones del plugin...'
+      Say 'rel'
       try {
         $rr = Invoke-WebRequest -UseBasicParsing -Uri ('https://api.github.com/repos/' + $owner + '/' + $repo + '/releases/latest') -UserAgent $UA -TimeoutSec 30
         $rel = ([string]$rr.Content) | ConvertFrom-Json
@@ -594,7 +896,7 @@ if ($Action -eq 'add') {
     exit 0
   }
 
-  Say 'Activando en Spotify...'
+  Say 'addapply'
   if (-not (Do-Apply)) { Finish 'FAIL|apply'; exit 0 }
   Finish ('OK|' + (Clean ($installed -join ', ')))
   exit 0
@@ -608,9 +910,55 @@ $ErrorActionPreference = 'SilentlyContinue'
 Start-Sleep -Seconds 20
 $SPICE = Join-Path $env:LOCALAPPDATA 'spicetify\spicetify.exe'
 $SPOTIFY = Join-Path $env:APPDATA 'Spotify\Spotify.exe'
+$DIR = Join-Path $env:LOCALAPPDATA 'PluginsSpotify'
+$FILE = Join-Path $DIR 'applied.txt'
 if (-not (Test-Path $SPICE)) { exit }
 if (-not (Test-Path $SPOTIFY)) { exit }
-& $SPICE apply 2>$null 1>$null
+
+$cur = ''
+try { $cur = [string](Get-Item $SPOTIFY).VersionInfo.FileVersion } catch {}
+if ($cur -eq '') { exit }
+
+$last = ''
+try { $last = (Get-Content -Path $FILE -Raw).Trim() } catch {}
+
+# Si Spotify no se ha actualizado desde la ultima vez, no hay nada que hacer
+if ($last -eq $cur) { exit }
+
+function Run-Spice([string[]]$a) {
+  & $SPICE @a 2>$null 1>$null
+  return ($LASTEXITCODE -eq 0)
+}
+
+$wasRunning = [bool](Get-Process -Name Spotify -ErrorAction SilentlyContinue)
+if ($wasRunning) {
+  Get-Process -Name Spotify | Stop-Process -Force
+  Start-Sleep -Seconds 2
+}
+
+$ok = Run-Spice @('apply')
+if (-not $ok) { $ok = Run-Spice @('backup', 'apply') }
+if (-not $ok) { $ok = Run-Spice @('restore', 'backup', 'apply') }
+
+if ($ok) {
+  if (-not (Test-Path $DIR)) { New-Item -ItemType Directory -Force -Path $DIR | Out-Null }
+  Set-Content -Path $FILE -Value $cur -Encoding ASCII
+  if ($last -ne '') {
+    try {
+      Add-Type -AssemblyName System.Windows.Forms
+      Add-Type -AssemblyName System.Drawing
+      $n = New-Object System.Windows.Forms.NotifyIcon
+      $n.Icon = [System.Drawing.SystemIcons]::Information
+      $n.BalloonTipTitle = '__T__'
+      $n.BalloonTipText = '__M__'
+      $n.Visible = $true
+      $n.ShowBalloonTip(6000)
+      Start-Sleep -Seconds 7
+      $n.Dispose()
+    } catch {}
+  }
+}
+if ($wasRunning) { Start-Process $SPOTIFY }
 exit
 </script>
 
@@ -624,56 +972,267 @@ exit
   var F_DONE = TMP + "\\sp_done.txt";
   var F_WARN = TMP + "\\sp_warn.txt";
   var F_ARG  = TMP + "\\sp_arg.txt";
+  var F_LIST = TMP + "\\sp_list.txt";
   var F_CMD  = TMP + "\\sp_setup.cmd";
   var F_PS   = TMP + "\\sp_tools.ps1";
   var SPOTIFY = APPDATA + "\\Spotify\\Spotify.exe";
   var SPICE_EXE = LOCALAPP + "\\spicetify\\spicetify.exe";
+  var EXTDIR = APPDATA + "\\spicetify\\Extensions";
+  var STORE_DIR = LOCALAPP + "\\Packages\\SpotifyAB.SpotifyMusic_zpdnekdrzrea0";
+  var UPD_PATH = LOCALAPP + "\\Spotify\\Update";
 
-  var STATUS = [
-    "Preparando Spotify...",
-    "Instalando. Puede tardar un minuto, no cierres la ventana.",
-    "Descargando tus plugins...",
-    "Activando los plugins en Spotify..."
-  ];
-
-  var ADD_ERR = {
-    badurl: "Ese enlace no parece de GitHub. Copia la direcci&oacute;n de la p&aacute;gina del plugin (empieza por github.com).",
-    nothing: "No se ha encontrado nada instalable en ese enlace. Prueba con el enlace directo al archivo .js o usa el Marketplace de Spotify.",
-    many: "Ese enlace es una colecci&oacute;n con muchos plugins. Pega el enlace directo al archivo .js del que quieras.",
-    app: "Eso es una aplicaci&oacute;n del Marketplace, no un plugin sencillo. Inst&aacute;lala desde el Marketplace de Spotify.",
-    net: "No se ha podido descargar. Comprueba tu conexi&oacute;n a internet y vuelve a intentarlo.",
-    apply: "Se ha descargado, pero no se ha podido activar en Spotify. Vuelve a intentarlo.",
-    nospicetify: "Primero pulsa &laquo;Instalar plugins&raquo; con el bot&oacute;n verde de arriba.",
-    timeout: "Est&aacute; tardando demasiado. Comprueba tu conexi&oacute;n y vuelve a intentarlo.",
-    start: "No se ha podido empezar. Vuelve a intentarlo."
+  /* ---------- textos (es / en) ---------- */
+  var L = {
+    es: {
+      title: "Plugins para Spotify",
+      sub: "Instala Spicetify y tus plugins con un solo clic",
+      tab1: "Instalar", tab2: "Mis plugins",
+      cap: "Se instalará esto (puedes quitar lo que no quieras):",
+      cbTheme: "Tema DefaultDynamic", cbBlock: "Bloquear actualizaciones",
+      s1: "Preparando Spotify", s2: "Descargando e instalando Spicetify", s3: "Activando los plugins",
+      idle1: "Pulsa el botón para empezar. Tarda un par de minutos.",
+      btnInstall: "Instalar plugins", btnRetry: "Reintentar", btnOpen: "Abrir Spotify", btnCancel: "Cancelar",
+      addLbl: "¿Quieres otro plugin o tema? Pega su enlace de GitHub:",
+      ph: "https://github.com/usuario/plugin",
+      paste: "Pegar", addGo: "Instalar", btnCancelS: "Cancelar",
+      idle2: "Se descarga y se activa solo. Instala solo plugins de gente en la que confíes.",
+      noSpotify: "No encuentro Spotify. Instálalo desde spotify.com y vuelve a abrir esta aplicación.",
+      storeSpotify: "Tienes la versión de Microsoft Store de Spotify, que no es compatible. Instala la de spotify.com y reabre esta aplicación.",
+      cancelled: "Cancelado. Puedes volver a intentarlo cuando quieras.",
+      /* pasos que informa el script */
+      net: "Comprobando la conexión...",
+      prep: "Preparando Spotify...",
+      cli: "Instalando Spicetify. Puede tardar un minuto, no cierres la ventana.",
+      mkt: "Instalando el Marketplace...",
+      plug: "Descargando tus plugins...",
+      dl: "Descargando {0}...",
+      theme: "Instalando el tema {0}...",
+      upd: "Cambiando las actualizaciones de Spotify...",
+      cfg: "Configurando Spicetify...",
+      apply: "Activando los plugins en Spotify...",
+      verify: "Comprobando que todo funciona...",
+      fetch: "Descargando el plugin...",
+      find: "Buscando el plugin en GitHub...",
+      rel: "Buscando en las versiones del plugin...",
+      addapply: "Activando en Spotify...",
+      mapply: "Aplicando los cambios en Spotify...",
+      u1: "Restaurando Spotify...",
+      u2: "Quitando Spicetify y los plugins...",
+      /* resultados de instalar */
+      instOK: "¡Listo! Todo instalado. Se revisará solo tras cada actualización de Spotify. Abre Spotify y busca «Marketplace».",
+      instWarn: "¡Casi listo! Todo instalado salvo: {0}. Vuelve a abrir esta aplicación para reintentarlo.",
+      i_NONET: "No hay conexión a internet. Comprueba la conexión y pulsa Reintentar.",
+      i_TIMEOUT: "Está tardando demasiado. Comprueba tu conexión y pulsa Reintentar.",
+      i_START: "No se ha podido empezar la instalación. Pulsa Reintentar.",
+      i_FAIL: "No se han podido activar los plugins. Prueba a desinstalar Spotify, instalarlo de nuevo desde spotify.com y pulsa Reintentar.",
+      /* añadir por enlace */
+      addEmpty: "Pega primero el enlace de GitHub.",
+      addOK: "¡Instalado! {0}. Abre Spotify para usarlo.",
+      e_badurl: "Ese enlace no parece de GitHub. Copia la dirección de la página del plugin (empieza por github.com).",
+      e_nothing: "No se ha encontrado nada instalable en ese enlace. Prueba con el enlace directo al archivo .js o usa el Marketplace de Spotify.",
+      e_many: "Ese enlace es una colección con muchos plugins. Pega el enlace directo al archivo .js del que quieras.",
+      askMany: "Este enlace tiene <b class=\"hl\">{0}</b> plugins. ¿Quieres verlos y elegir cuáles instalar?",
+      askYes: "Confirmar",
+      pickTitle: "Elige qué instalar",
+      pickSub: "Marca los plugins que quieras de este enlace.",
+      pickCount: "{0} de {1} marcados",
+      pickAll: "Marcar todos",
+      pickNone: "Quitar todos",
+      pickGo: "Instalar elegidos ({0})",
+      tagTheme: "tema",
+      tagExt: "extensión",
+      pickEmpty: "No se ha podido leer la lista de plugins.",
+      addOKMany: "¡Instalados <b class=\"hl\">{0}</b> plugins! Abre Spotify para usarlos.",
+      e_app: "Eso es una aplicación del Marketplace, no un plugin sencillo. Instálala desde el Marketplace de Spotify.",
+      e_net: "No se ha podido descargar. Comprueba tu conexión a internet y vuelve a intentarlo.",
+      e_apply: "Se ha descargado, pero no se ha podido activar en Spotify. Vuelve a intentarlo.",
+      e_nospicetify: "Primero pulsa «Instalar plugins» con el botón verde de arriba.",
+      e_timeout: "Está tardando demasiado. Comprueba tu conexión y vuelve a intentarlo.",
+      e_start: "No se ha podido empezar. Vuelve a intentarlo.",
+      /* gestor */
+      mgrCap: "Plugins instalados (activa, desactiva o quita):",
+      mgrEmpty: "Todavía no hay plugins instalados.",
+      mgrUpd: "Bloquear actualizaciones de Spotify",
+      mgrExplore: "Descubrir más plugins en GitHub",
+      mgrExploreHint: "Se abre GitHub con cientos de plugins. Entra en el que te guste, copia su enlace y pégalo en la pestaña «Instalar», en el cuadro de abajo del todo.",
+      appTag: "app",
+      mgrApply: "Aplicar cambios", mgrApplying: "Aplicando...",
+      mgrIdle: "Haz los cambios y pulsa «Aplicar cambios».",
+      mgrPending: "{0} cambio(s) sin aplicar.",
+      mgrOK: "¡Cambios aplicados! Abre Spotify para verlos.",
+      mgrNoSpice: "Primero instala los plugins desde la pestaña «Instalar».",
+      remove: "Quitar", undo: "Deshacer",
+      mgrUn: "Desinstalar todo",
+      confirmUn: "Se cerrará Spotify y se quitarán Spicetify, todos los plugins y temas, el Marketplace y la comprobación automática. Spotify volverá a ser el original.\n\n¿Continuar?",
+      unOK: "Todo desinstalado. Spotify vuelve a estar como al principio.",
+      unFail: "No se ha podido desinstalar del todo. Cierra Spotify y vuelve a intentarlo.",
+      notifTitle: "Plugins para Spotify",
+      notifMsg: "Spotify se actualizó y se han vuelto a activar tus plugins."
+    },
+    en: {
+      title: "Spotify Plugins",
+      sub: "Install Spicetify and your plugins with one click",
+      tab1: "Install", tab2: "My plugins",
+      cap: "This will be installed (untick anything you don't want):",
+      cbTheme: "DefaultDynamic theme", cbBlock: "Block Spotify updates",
+      s1: "Preparing Spotify", s2: "Downloading and installing Spicetify", s3: "Enabling the plugins",
+      idle1: "Press the button to start. It takes a couple of minutes.",
+      btnInstall: "Install plugins", btnRetry: "Retry", btnOpen: "Open Spotify", btnCancel: "Cancel",
+      addLbl: "Want another plugin or theme? Paste its GitHub link:",
+      ph: "https://github.com/user/plugin",
+      paste: "Paste", addGo: "Install", btnCancelS: "Cancel",
+      idle2: "It downloads and enables itself. Only install plugins from people you trust.",
+      noSpotify: "I can't find Spotify. Install it from spotify.com and reopen this app.",
+      storeSpotify: "You have the Microsoft Store version of Spotify, which isn't supported. Install the one from spotify.com and reopen this app.",
+      cancelled: "Cancelled. You can try again whenever you like.",
+      net: "Checking your connection...",
+      prep: "Preparing Spotify...",
+      cli: "Installing Spicetify. It can take a minute, don't close the window.",
+      mkt: "Installing the Marketplace...",
+      plug: "Downloading your plugins...",
+      dl: "Downloading {0}...",
+      theme: "Installing the {0} theme...",
+      upd: "Changing Spotify's update setting...",
+      cfg: "Configuring Spicetify...",
+      apply: "Enabling the plugins in Spotify...",
+      verify: "Checking that everything works...",
+      fetch: "Downloading the plugin...",
+      find: "Looking for the plugin on GitHub...",
+      rel: "Looking in the plugin's releases...",
+      addapply: "Enabling it in Spotify...",
+      mapply: "Applying the changes to Spotify...",
+      u1: "Restoring Spotify...",
+      u2: "Removing Spicetify and the plugins...",
+      instOK: "All done! Everything is installed and will be re-applied after Spotify updates. Open Spotify and look for “Marketplace”.",
+      instWarn: "Almost done! Everything installed except: {0}. Reopen this app to try again.",
+      i_NONET: "No internet connection. Check your connection and press Retry.",
+      i_TIMEOUT: "It's taking too long. Check your connection and press Retry.",
+      i_START: "The installation couldn't start. Press Retry.",
+      i_FAIL: "The plugins couldn't be enabled. Try uninstalling Spotify, reinstalling it from spotify.com and press Retry.",
+      addEmpty: "Paste the GitHub link first.",
+      addOK: "Installed! {0}. Open Spotify to use it.",
+      e_badurl: "That doesn't look like a GitHub link. Copy the address of the plugin's page (it starts with github.com).",
+      e_nothing: "Nothing installable was found at that link. Try the direct link to the .js file or use Spotify's Marketplace.",
+      e_many: "That link is a collection with many plugins. Paste the direct link to the .js file you want.",
+      askMany: "This link has <b class=\"hl\">{0}</b> plugins. Do you want to see them and choose which to install?",
+      askYes: "Confirm",
+      pickTitle: "Choose what to install",
+      pickSub: "Tick the plugins you want from this link.",
+      pickCount: "{0} of {1} ticked",
+      pickAll: "Tick all",
+      pickNone: "Untick all",
+      pickGo: "Install selected ({0})",
+      tagTheme: "theme",
+      tagExt: "extension",
+      pickEmpty: "Couldn't read the plugin list.",
+      addOKMany: "Installed <b class=\"hl\">{0}</b> plugins! Open Spotify to use them.",
+      e_app: "That's a Marketplace app, not a simple plugin. Install it from Spotify's Marketplace.",
+      e_net: "It couldn't be downloaded. Check your internet connection and try again.",
+      e_apply: "It was downloaded but couldn't be enabled in Spotify. Try again.",
+      e_nospicetify: "First press “Install plugins” with the green button above.",
+      e_timeout: "It's taking too long. Check your connection and try again.",
+      e_start: "It couldn't start. Try again.",
+      mgrCap: "Installed plugins (turn on, off or remove):",
+      mgrEmpty: "No plugins installed yet.",
+      mgrUpd: "Block Spotify updates",
+      mgrExplore: "Discover more plugins on GitHub",
+      mgrExploreHint: "GitHub opens with hundreds of plugins. Open the one you like, copy its link and paste it in the “Install” tab, in the box at the bottom.",
+      appTag: "app",
+      mgrApply: "Apply changes", mgrApplying: "Applying...",
+      mgrIdle: "Make your changes, then press “Apply changes”.",
+      mgrPending: "{0} change(s) not applied yet.",
+      mgrOK: "Changes applied! Open Spotify to see them.",
+      mgrNoSpice: "Install the plugins first from the “Install” tab.",
+      remove: "Remove", undo: "Undo",
+      mgrUn: "Uninstall everything",
+      confirmUn: "Spotify will be closed and Spicetify, all plugins and themes, the Marketplace and the automatic check will be removed. Spotify will go back to the original.\n\nContinue?",
+      unOK: "Everything was removed. Spotify is back to normal.",
+      unFail: "It couldn't be fully uninstalled. Close Spotify and try again.",
+      notifTitle: "Spotify Plugins",
+      notifMsg: "Spotify was updated and your plugins were re-enabled."
+    }
   };
 
-  var CB_IDS = ["cbRxri", "cbIcons", "cbLabels", "cbFlex", "cbTheme"];
-  var CB_KEYS = ["rxri", "icons", "labels", "flex", "theme"];
+  var lang = "es";
+  try {
+    var nl = String(navigator.userLanguage || navigator.language || navigator.systemLanguage || "es").toLowerCase();
+    lang = (nl.indexOf("es") === 0) ? "es" : "en";
+  } catch (e) {}
+
+  var CB_IDS = ["cbRxri", "cbIcons", "cbLabels", "cbFlex", "cbTheme", "cbBlock"];
+  var CB_KEYS = ["rxri", "icons", "labels", "flex", "theme", "block"];
+
+  var FRIENDLY = {
+    "adblock.js": "Adblockify",
+    "playlist-icons.js": "Playlist Icons",
+    "spicetify-playlist-labels.js": "Playlist Labels",
+    "upcomingsong.js": "Upcoming Song"
+  };
+  var HIDDEN = { "default-dynamic.js": 1, "vibrant.min.js": 1 };
+  var HIDDEN_APPS = { "marketplace": 1 };
+  var askUrl = "", addLimit = 720, lastAddUrl = "";
+  var APPSDIR = APPDATA + "\\spicetify\\CustomApps";
 
   var timer = null, ticks = 0, busy = false, hadRun = false;
-  var mode = "start";          // start | retry | open
-  var jobKind = "";            // install | add
-  var progress = 0, current = 1;
+  var mode = "start";          // start | retry | open  (solo el boton principal)
+  var jobKind = "";            // install | add | manage
+  var manageOp = "manage";     // manage | uninstall
+  var progress = 0, target = 0, current = 1, lastKey = "", lastDet = "";
+  var tab = 1;
+  var plug = [], blockNow = false, blockWant = false;
+  var ST = { status1: null, status2: null, status3: null };
 
   function $(id) { return document.getElementById(id); }
   function trim(s) { return s.replace(/^\s+|\s+$/g, ""); }
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function uiStep(st) { return st > 3 ? 3 : st; }
+  function raw(k) {
+    var v = (L[lang] && L[lang][k] !== undefined) ? L[lang][k] : L.es[k];
+    return (v === undefined) ? "" : v;
+  }
+  function t(k, a, b) {
+    var s = raw(k);
+    if (a !== undefined) s = s.replace(/\{0\}/g, function () { return esc(String(a)); });
+    if (b !== undefined) s = s.replace(/\{1\}/g, function () { return esc(String(b)); });
+    return s;
+  }
+  function psq(s) { return s.replace(/'/g, "''"); }
 
   window.onload = function () {
     window.resizeTo(540, 700);
     window.moveTo(Math.round((screen.width - 540) / 2), Math.max(0, Math.round((screen.height - 700) / 2) - 10));
+    var pb = spotifyProblem();
+    if (pb) setStatus("status1", pb, "err"); else setStatus("status1", "idle1", "");
+    setStatus("status2", "idle2", "");
+    setStatus("status3", "mgrIdle", "");
+    applyLang();
+    initScroll("plist");
+    initScroll("pkList");
+    setInterval(refreshScrolls, 200);
   };
+
+  /* ---------- idioma ---------- */
+  function setLang(l) { lang = l; applyLang(); }
+
+  function applyLang() {
+    var els = document.querySelectorAll("[data-t]");
+    for (var i = 0; i < els.length; i++) els[i].innerHTML = t(els[i].getAttribute("data-t"));
+    $("urlIn").setAttribute("placeholder", raw("ph"));
+    $("lgES").className = (lang === "es") ? "on" : "";
+    $("lgEN").className = (lang === "en") ? "on" : "";
+    renderStatuses();
+    buildList();
+    render();
+    if (pickerOpen) renderPicker();
+  }
 
   /* ---------- archivos ---------- */
   function readFile(p) {
     try {
       if (!fso.FileExists(p)) return "";
       var f = fso.OpenTextFile(p, 1, false);
-      var t = f.AtEndOfStream ? "" : f.ReadAll();
+      var s = f.AtEndOfStream ? "" : f.ReadAll();
       f.Close();
-      return t;
+      return s;
     } catch (e) { return ""; }
   }
 
@@ -698,7 +1257,8 @@ exit
       if (!fso.FolderExists(psdir)) fso.CreateFolder(psdir);
 
       var ps1 = $("checkerps").text.replace(/\r?\n/g, "\r\n");
-      writeText(psdir + "\\checker.ps1", trim(ps1) + "\r\n", false);
+      ps1 = ps1.split("__T__").join(psq(raw("notifTitle"))).split("__M__").join(psq(raw("notifMsg")));
+      writeText(psdir + "\\checker.ps1", trim(ps1) + "\r\n", true);
 
       var vbs =
         'Set shell = CreateObject("WScript.Shell")\r\n' +
@@ -714,31 +1274,84 @@ exit
     } catch (e) {}
   }
 
+  // Mata el instalador en marcha (y todo lo que haya lanzado)
   function killStale() {
     try {
-      shell.Run('powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-CimInstance Win32_Process | Where-Object { ($_.CommandLine -like \'*sp_setu[p].cmd*\' -or $_.CommandLine -like \'*sp_tool[s].ps1*\') -and $_.ProcessId -ne $PID } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"', 0, true);
+      shell.Run('powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-CimInstance Win32_Process | Where-Object { ($_.CommandLine -like \'*sp_setu[p].cmd*\' -or $_.CommandLine -like \'*sp_tool[s].ps1*\') -and $_.ProcessId -ne $PID } | ForEach-Object { taskkill /F /T /PID $_.ProcessId }"', 0, true);
     } catch (e) {}
   }
 
+  /* ---------- Spotify ---------- */
+  function spotifyProblem() {
+    try {
+      if (fso.FileExists(SPOTIFY)) return "";
+      if (fso.FolderExists(STORE_DIR)) return "storeSpotify";
+    } catch (e) {}
+    return "noSpotify";
+  }
+
   /* ---------- interfaz ---------- */
-  function setStatus(id, html, cls) {
-    $(id).innerHTML = html;
-    $(id).className = (id === "status1" ? "status " : "lstatus ") + cls;
+  function setStatus(id, key, cls, a, b) {
+    ST[id] = { k: key, c: cls, a: a, b: b };
+    drawStatus(id);
   }
 
-  function setMain(text, isBusy) {
-    $("btnMain").innerHTML = text;
-    $("btnMain").className = isBusy ? "btn busy" : "btn";
-    $("btnMain").disabled = isBusy;
+  function drawStatus(id) {
+    var s = ST[id];
+    if (!s) return;
+    $(id).innerHTML = t(s.k, s.a, s.b);
+    $(id).className = (id === "status2" ? "lstatus " : "status ") + s.c;
   }
 
-  function setBusy(b) {
+  function renderStatuses() {
+    drawStatus("status1"); drawStatus("status2"); drawStatus("status3");
+  }
+
+  function render() {
+    var i;
+    /* boton principal */
+    var m = $("btnMain");
+    if (busy && jobKind === "install") {
+      m.innerHTML = t("btnCancel"); m.className = "btn cancel"; m.disabled = false;
+    } else {
+      var lab = (mode === "open") ? "btnOpen" : ((mode === "retry") ? "btnRetry" : "btnInstall");
+      m.innerHTML = t(lab);
+      m.className = busy ? "btn busy" : "btn";
+      m.disabled = busy;
+    }
+    /* anadir por enlace */
+    var a = $("btnAdd");
+    if (busy && jobKind === "add") {
+      a.innerHTML = t("btnCancelS"); a.className = "mini go cancel";
+    } else {
+      a.innerHTML = t("addGo");
+      a.className = busy ? "mini go busy" : "mini go";
+    }
+    if (askUrl !== "" && !busy) {
+      a.innerHTML = t("askYes"); a.className = "mini go";
+      $("btnPaste").innerHTML = t("btnCancelS");
+    } else {
+      $("btnPaste").innerHTML = t("paste");
+    }
+    $("btnPaste").className = busy ? "mini paste busy" : "mini paste";
+    for (i = 0; i < CB_IDS.length; i++) $(CB_IDS[i]).disabled = busy;
+    $("cbBlk2").disabled = busy;
+    /* gestor */
+    var n = pendingCount();
+    var ap = $("btnApply");
+    if (busy && jobKind === "manage" && manageOp === "manage") ap.innerHTML = t("mgrApplying"); else ap.innerHTML = t("mgrApply");
+    ap.disabled = (busy || n === 0);
+    ap.className = (busy || n === 0) ? "btn busy" : "btn";
+    $("btnUn").innerHTML = t("mgrUn");
+    $("btnUn").disabled = busy;
+    $("btnUn").className = busy ? "btn2 off" : "btn2";
+  }
+
+  function setBusy(b, kind) {
     busy = b;
-    for (var i = 0; i < CB_IDS.length; i++) $(CB_IDS[i]).disabled = b;
-    $("btnMain").disabled = b;
-    $("btnMain").className = b ? "btn busy" : "btn";
-    $("btnAdd").className = b ? "mini go busy" : "mini go";
-    $("btnPaste").className = b ? "mini paste busy" : "mini paste";
+    if (kind) jobKind = kind;
+    render();
+    if (tab === 2) buildList();
   }
 
   function setProgress(p) {
@@ -756,31 +1369,238 @@ exit
     }
   }
 
+  function stepFor(p) { return (p < 18) ? 1 : ((p < 45) ? 2 : 3); }
+
   function openSpotify() {
     try { shell.Run('"' + SPOTIFY + '"', 1, false); } catch (e) {}
   }
 
+  function onUrlEdit() {
+    if (askUrl !== "" && trim($("urlIn").value) !== askUrl) cancelAsk();
+  }
+
+  /* ---------- elegir plugins de una coleccion ---------- */
+  var pickItems = [], pickSel = [], pickerOpen = false, pickUrl = "";
+
+  /* ---------- barra de desplazamiento propia ---------- */
+  var scrollers = [];
+
+  function refreshScroll(sc) {
+    var box = sc.box, ch = box.clientHeight, sh = box.scrollHeight;
+    if (ch === 0 || sh <= ch + 1) {
+      if (sc.track.style.display !== "none") sc.track.style.display = "none";
+      return;
+    }
+    if (sc.track.style.display !== "block") sc.track.style.display = "block";
+    var th = sc.track.clientHeight;
+    var h = Math.max(28, Math.round(th * ch / sh));
+    var top = Math.round(box.scrollTop / (sh - ch) * (th - h));
+    if (top < 0) top = 0;
+    if (top > th - h) top = th - h;
+    sc.thumb.style.height = h + "px";
+    sc.thumb.style.top = top + "px";
+  }
+
+  function refreshScrolls() {
+    for (var i = 0; i < scrollers.length; i++) refreshScroll(scrollers[i]);
+  }
+
+  function initScroll(id) {
+    var box = $(id);
+    var wrap = document.createElement("div");
+    wrap.className = "sbwrap";
+    box.parentNode.insertBefore(wrap, box);
+    wrap.appendChild(box);
+    var track = document.createElement("div");
+    track.className = "sbtrack";
+    var thumb = document.createElement("div");
+    thumb.className = "sbthumb";
+    track.appendChild(thumb);
+    wrap.appendChild(track);
+    var sc = { box: box, track: track, thumb: thumb, drag: false, y0: 0, s0: 0 };
+    scrollers.push(sc);
+    box.onscroll = function () { refreshScroll(sc); };
+    thumb.onmousedown = function (e) {
+      e = e || window.event;
+      sc.drag = true; sc.y0 = e.clientY; sc.s0 = box.scrollTop;
+      thumb.className = "sbthumb on";
+      return false;
+    };
+    track.onmousedown = function (e) {
+      e = e || window.event;
+      var src = e.target || e.srcElement;
+      if (src === thumb) return;
+      var r = thumb.getBoundingClientRect();
+      box.scrollTop += (e.clientY < r.top ? -1 : 1) * box.clientHeight * 0.9;
+      return false;
+    };
+    refreshScroll(sc);
+  }
+
+  document.onmousemove = function (e) {
+    e = e || window.event;
+    for (var i = 0; i < scrollers.length; i++) {
+      var sc = scrollers[i];
+      if (!sc.drag) continue;
+      var room = sc.track.clientHeight - sc.thumb.offsetHeight;
+      var max = sc.box.scrollHeight - sc.box.clientHeight;
+      if (room > 0) sc.box.scrollTop = sc.s0 + (e.clientY - sc.y0) * max / room;
+      refreshScroll(sc);
+    }
+  };
+
+  document.onmouseup = function () {
+    for (var i = 0; i < scrollers.length; i++) {
+      if (scrollers[i].drag) { scrollers[i].drag = false; scrollers[i].thumb.className = "sbthumb"; }
+    }
+  };
+
+  function readUni(p) {
+    try {
+      if (!fso.FileExists(p)) return "";
+      var f = fso.OpenTextFile(p, 1, false, -1);
+      var s = f.AtEndOfStream ? "" : f.ReadAll();
+      f.Close();
+      return s;
+    } catch (e) { return ""; }
+  }
+
+  function openPicker() {
+    var txt = readUni(F_LIST).replace(/^\uFEFF/, "");
+    var lines = txt.split(/\r?\n/);
+    pickItems = []; pickSel = [];
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (trim(l) === "") continue;
+      var p = l.split("|");
+      pickItems.push({ type: p[0], name: p[1] || "?", desc: p[2] || "" });
+      pickSel.push(false);
+    }
+    if (!pickItems.length) { cancelAsk(); setStatus("status2", "pickEmpty", "err"); return; }
+    pickUrl = askUrl;
+    pickerOpen = true;
+    $("picker").style.display = "block";
+    renderPicker();
+  }
+
+  function renderPicker() {
+    var h = "", n = 0, i;
+    for (i = 0; i < pickItems.length; i++) {
+      var it = pickItems[i];
+      if (pickSel[i]) n++;
+      h += '<div class="prow"><label class="rcb"><input type="checkbox" ' + (pickSel[i] ? 'checked="checked" ' : '') +
+        'onclick="togglePick(' + i + ', this.checked)" /><span title="' + esc(it.desc).replace(/"/g, "&quot;") + '">' +
+        esc(it.name) + '<b class="tag">' + t(it.type === "theme" ? "tagTheme" : "tagExt") + '</b></span></label></div>';
+    }
+    var box = $("pkList"), sc = box.scrollTop;
+    box.innerHTML = h;
+    try { box.scrollTop = sc; } catch (e) {}
+    $("pkCount").innerHTML = t("pickCount", n, pickItems.length);
+    $("pkToggle").innerHTML = t(n === pickItems.length ? "pickNone" : "pickAll");
+    var go = $("pkGo");
+    go.innerHTML = t("pickGo", n);
+    go.className = n === 0 ? "btn busy" : "btn";
+  }
+
+  function togglePick(i, checked) { pickSel[i] = checked; renderPicker(); }
+
+  function pickAllToggle() {
+    var all = true, i;
+    for (i = 0; i < pickSel.length; i++) if (!pickSel[i]) all = false;
+    for (i = 0; i < pickSel.length; i++) pickSel[i] = !all;
+    renderPicker();
+  }
+
+  function closePicker() {
+    pickerOpen = false;
+    $("picker").style.display = "none";
+  }
+
+  function pickCancel() {
+    closePicker();
+    cancelAsk();
+  }
+
+  function pickGo() {
+    var idx = [];
+    for (var i = 0; i < pickSel.length; i++) if (pickSel[i]) idx.push(i);
+    if (!idx.length) return;
+    closePicker();
+    startAdd(pickUrl, idx.join(","));
+  }
+
+  function cancelAsk() {
+    askUrl = "";
+    setStatus("status2", "idle2", "");
+    render();
+  }
+
   function pasteUrl() {
+    if (askUrl !== "" && !busy) { cancelAsk(); return; }
     if (busy) return;
     try {
-      var t = window.clipboardData.getData("Text");
-      if (t) $("urlIn").value = trim(t);
+      var s = window.clipboardData.getData("Text");
+      if (s) $("urlIn").value = trim(s);
     } catch (e) {}
     $("urlIn").focus();
   }
 
+  function showTab(n) {
+    if (busy) return;
+    tab = n;
+    $("page1").style.display = (n === 1) ? "block" : "none";
+    $("page2").style.display = (n === 2) ? "block" : "none";
+    $("tab1").className = (n === 1) ? "tab on" : "tab";
+    $("tab2").className = (n === 2) ? "tab on" : "tab";
+    if (n === 2) {
+      loadPlugins();
+      setStatus("status3", "mgrIdle", "");
+      buildList();
+      render();
+    }
+  }
+
+  /* ---------- trabajos en segundo plano ---------- */
   function startPoll(kind) {
     jobKind = kind;
     ticks = 0;
     clearInterval(timer);
-    timer = setInterval(tick, 600);
+    timer = setInterval(tick, 250);
   }
 
   function tick() {
     ticks++;
     var done = trim(readFile(F_DONE));
     if (jobKind === "install") tickInstall(done);
-    else tickAdd(done);
+    else if (jobKind === "add") tickAdd(done);
+    else tickManage(done);
+  }
+
+  function readStep() {
+    var s = trim(readFile(F_STEP));
+    if (s === "") return null;
+    var p = s.split("|");
+    var pct = parseInt(p[0], 10);
+    if (isNaN(pct) || !p[1] || raw(p[1]) === "") return null;
+    return { pct: pct, key: p[1], det: p[2] || "" };
+  }
+
+  function onCancel() {
+    if (!busy) return;
+    clearInterval(timer);
+    var kind = jobKind;
+    killStale();
+    removeFile(F_STEP); removeFile(F_DONE);
+    hadRun = true;
+    if (kind === "install") {
+      progress = 0; target = 0; current = 1;
+      showSteps(0);
+      setProgress(0);
+      setStatus("status1", "cancelled", "");
+    } else {
+      setStatus("status2", "cancelled", "");
+    }
+    setBusy(false);
   }
 
   /* ---------- instalar todo ---------- */
@@ -793,25 +1613,23 @@ exit
   }
 
   function onMain() {
+    if (busy && jobKind === "install") { onCancel(); return; }
     if (busy) return;
     if (mode === "open") { openSpotify(); return; }
     startInstall();
   }
 
   function startInstall() {
-    if (!fso.FileExists(SPOTIFY)) {
-      setStatus("status1", "No encuentro Spotify. Inst&aacute;lalo desde spotify.com (la versi&oacute;n de la tienda de Microsoft no sirve) y vuelve a abrir esta aplicaci&oacute;n.", "err");
-      return;
-    }
+    var pb = spotifyProblem();
+    if (pb) { setStatus("status1", pb, "err"); return; }
     try {
-      setBusy(true);
-      setMain("Instalando...", true);
-      setStatus("status1", STATUS[0], "");
+      setBusy(true, "install");
+      setStatus("status1", "net", "");
       if (hadRun) killStale();
       removeFile(F_STEP); removeFile(F_DONE); removeFile(F_WARN);
       writeScripts();
       writeText(F_ARG, selection(), true);
-      progress = 0; current = 1; hadRun = true;
+      progress = 0; target = 0; current = 1; lastKey = ""; lastDet = ""; hadRun = true;
       setProgress(0);
       showSteps(1);
       shell.Run('cmd /c ""' + F_CMD + '""', 0, false);
@@ -825,20 +1643,20 @@ exit
     var code = done.split("|")[0];
     if (code !== "") { finishInstall(code); return; }
 
-    var st = parseInt(readFile(F_STEP), 10) || 1;
-    if (st > 4) st = 4;
-    if (st < 1) st = 1;
-    if (st !== current) {
-      current = st;
-      showSteps(uiStep(st));
-      setStatus("status1", STATUS[st - 1], "");
+    var s = readStep();
+    if (s) {
+      var st = stepFor(s.pct);
+      if (st !== current) { current = st; showSteps(st); }
+      if (s.key !== lastKey || s.det !== lastDet) {
+        lastKey = s.key; lastDet = s.det;
+        setStatus("status1", s.key, "", s.det);
+      }
+      target = s.pct;
     }
-    var targets = [15, 50, 80, 95];
-    var rate = (st === 2) ? 0.02 : ((st === 3) ? 0.03 : 0.12);
-    progress += (targets[st - 1] - progress) * rate;
+    progress += (target - progress) * 0.25;
     setProgress(progress);
 
-    if (ticks > 1200) finishInstall("TIMEOUT");
+    if (ticks > 2900) finishInstall("TIMEOUT");
   }
 
   function finishInstall(code) {
@@ -849,47 +1667,46 @@ exit
       setProgress(100);
       registerAutoFix();
       var warn = trim(readFile(F_WARN));
-      if (warn !== "") {
-        setStatus("status1", "&iexcl;Casi listo! Todo instalado salvo: " + esc(warn) + ". Vuelve a abrir esta aplicaci&oacute;n para reintentarlo.", "ok");
-      } else {
-        setStatus("status1", "&iexcl;Listo! Todo instalado. Se revisar&aacute; solo en cada inicio del PC. Abre Spotify y busca &laquo;Marketplace&raquo;.", "ok");
-      }
+      if (warn !== "") setStatus("status1", "instWarn", "ok", warn);
+      else setStatus("status1", "instOK", "ok");
       mode = "open";
-      setMain("Abrir Spotify", false);
+      render();
       return;
     }
-    var msg;
-    if (code === "NONET") {
-      msg = "No hay conexi&oacute;n a internet. Comprueba la conexi&oacute;n y pulsa Reintentar.";
-    } else if (code === "TIMEOUT") {
-      msg = "Est&aacute; tardando demasiado. Comprueba tu conexi&oacute;n y pulsa Reintentar.";
-    } else if (code === "START") {
-      msg = "No se ha podido empezar la instalaci&oacute;n. Pulsa Reintentar.";
-    } else {
-      msg = "No se han podido activar los plugins. Prueba a desinstalar Spotify, instalarlo de nuevo desde spotify.com y pulsa Reintentar.";
-    }
-    var el = $("s" + uiStep(current));
+    var key = "i_FAIL";
+    if (code === "NONET") key = "i_NONET";
+    else if (code === "TIMEOUT") key = "i_TIMEOUT";
+    else if (code === "START") key = "i_START";
+    var el = $("s" + current);
     if (el) el.className = "step error";
-    setStatus("status1", msg, "err");
+    setStatus("status1", key, "err");
     mode = "retry";
-    setMain("Reintentar", false);
+    render();
   }
 
-  /* ---------- a&ntilde;adir desde GitHub ---------- */
+  /* ---------- anadir desde GitHub ---------- */
   function onAdd() {
+    if (busy && jobKind === "add") { onCancel(); return; }
     if (busy) return;
+    if (askUrl !== "") { openPicker(); return; }
     var url = trim($("urlIn").value);
-    if (url === "") { setStatus("status2", "Pega primero el enlace de GitHub.", "err"); return; }
-    if (!/github/i.test(url) || /["\r\n]/.test(url)) { setStatus("status2", ADD_ERR.badurl, "err"); return; }
-    if (!fso.FileExists(SPICE_EXE)) { setStatus("status2", ADD_ERR.nospicetify, "err"); return; }
+    if (url === "") { setStatus("status2", "addEmpty", "err"); return; }
+    if (!/github/i.test(url) || /["\r\n]/.test(url)) { setStatus("status2", "e_badurl", "err"); return; }
+    if (!fso.FileExists(SPICE_EXE)) { setStatus("status2", "e_nospicetify", "err"); return; }
+    startAdd(url, false);
+  }
+
+  function startAdd(url, pickStr) {
     try {
-      setBusy(true);
-      $("btnAdd").innerHTML = "...";
-      setStatus("status2", "Un momento...", "");
+      askUrl = "";
+      addLimit = pickStr ? 4000 : 720;
+      lastAddUrl = url;
+      setBusy(true, "add");
+      setStatus("status2", "find", "");
       if (hadRun) killStale();
       removeFile(F_STEP); removeFile(F_DONE);
       writeScripts();
-      writeText(F_ARG, url, true);
+      writeText(F_ARG, url + (pickStr ? "\r\npick:" + pickStr : ""), true);
       hadRun = true;
       shell.Run('powershell -NoProfile -ExecutionPolicy Bypass -File "' + F_PS + '" -Action add', 0, false);
       startPoll("add");
@@ -900,26 +1717,249 @@ exit
 
   function tickAdd(done) {
     if (done !== "") { finishAdd(done); return; }
-    var s = trim(readFile(F_STEP));
-    if (s !== "") setStatus("status2", esc(s), "");
-    if (ticks > 300) finishAdd("FAIL|timeout");
+    var s = readStep();
+    if (s) setStatus("status2", s.key, "", s.det);
+    if (ticks > addLimit) finishAdd("FAIL|timeout");
   }
 
+  // El resultado se muestra solo en el cuadro de abajo: no toca el boton principal
   function finishAdd(done) {
     clearInterval(timer);
     setBusy(false);
-    $("btnAdd").innerHTML = "Instalar";
     var parts = done.split("|");
     var code = parts[0];
     var detail = parts[1] || "";
-    if (code === "OK") {
-      setStatus("status2", "&iexcl;Instalado! " + esc(detail) + ". Abre Spotify para usarlo.", "ok");
-      $("urlIn").value = "";
-      mode = "open";
-      setMain("Abrir Spotify", false);
-    } else {
-      setStatus("status2", ADD_ERR[detail] || ADD_ERR.start, "err");
+    if (code === "ASK") {
+      askUrl = lastAddUrl;
+      setStatus("status2", "askMany", "warn", detail);
+      render();
+      return;
     }
+    if (code === "OK") {
+      if (detail.split(", ").length > 4) setStatus("status2", "addOKMany", "ok", detail.split(", ").length);
+      else setStatus("status2", "addOK", "ok", detail);
+      $("urlIn").value = "";
+    } else {
+      var key = "e_" + detail;
+      if (raw(key) === "") key = "e_start";
+      setStatus("status2", key, "err");
+    }
+  }
+
+  /* ---------- gestor de plugins ---------- */
+  function openExplore() {
+    var u = "https://github.com/topics/spicetify-extensions";
+    var cands = [
+      shell.ExpandEnvironmentStrings("%LOCALAPPDATA%") + "\\Google\\Chrome\\Application\\chrome.exe",
+      shell.ExpandEnvironmentStrings("%ProgramFiles%") + "\\Google\\Chrome\\Application\\chrome.exe",
+      shell.ExpandEnvironmentStrings("%ProgramFiles(x86)%") + "\\Google\\Chrome\\Application\\chrome.exe"
+    ];
+    try {
+      for (var i = 0; i < cands.length; i++) {
+        if (fso.FileExists(cands[i])) { shell.Run('"' + cands[i] + '" "' + u + '"', 1, false); return; }
+      }
+    } catch (e) {}
+    try { shell.Run('cmd /c start "" "' + u + '"', 0, false); } catch (e) {}
+  }
+
+  function friendlyApp(n) {
+    var w = n.replace(/[-_]+/g, " ").split(" ");
+    for (var i = 0; i < w.length; i++) if (w[i]) w[i] = w[i].charAt(0).toUpperCase() + w[i].substr(1);
+    return w.join(" ");
+  }
+
+  function friendly(n) {
+    var f = FRIENDLY[n.toLowerCase()];
+    return f ? f : n.replace(/\.js$/i, "");
+  }
+
+  function loadPlugins() {
+    var enabled = {}, names = {}, i;
+    var ini = readFile(APPDATA + "\\spicetify\\config-xpui.ini");
+    var m = /^extensions[ \t]*=[ \t]*(.*)$/mi.exec(ini);
+    if (m) {
+      var parts = m[1].replace(/\r/g, "").split("|");
+      for (i = 0; i < parts.length; i++) {
+        var n = trim(parts[i]);
+        if (n !== "" && !/-$/.test(n)) { enabled[n] = true; names[n] = true; }
+      }
+    }
+    try {
+      if (fso.FolderExists(EXTDIR)) {
+        var en = new Enumerator(fso.GetFolder(EXTDIR).Files);
+        for (; !en.atEnd(); en.moveNext()) {
+          var f = en.item().Name;
+          if (/\.js$/i.test(f)) names[f] = true;
+        }
+      }
+    } catch (e) {}
+    plug = [];
+    for (var k in names) {
+      if (!names.hasOwnProperty(k)) continue;
+      if (HIDDEN[k.toLowerCase()] || k.indexOf("|") >= 0) continue;
+      plug.push({ name: k, kind: "ext", on: !!enabled[k], want: !!enabled[k], del: false });
+    }
+    /* aplicaciones (custom apps) */
+    var aEn = {}, aNames = {};
+    var ma = /^custom_apps[ \t]*=[ \t]*(.*)$/mi.exec(ini);
+    if (ma) {
+      var ap = ma[1].replace(/\r/g, "").split("|");
+      for (i = 0; i < ap.length; i++) {
+        var an = trim(ap[i]);
+        if (an !== "" && !/-$/.test(an)) { aEn[an] = true; aNames[an] = true; }
+      }
+    }
+    try {
+      if (fso.FolderExists(APPSDIR)) {
+        var ea = new Enumerator(fso.GetFolder(APPSDIR).SubFolders);
+        for (; !ea.atEnd(); ea.moveNext()) aNames[ea.item().Name] = true;
+      }
+    } catch (e) {}
+    for (var ak in aNames) {
+      if (!aNames.hasOwnProperty(ak)) continue;
+      if (HIDDEN_APPS[ak.toLowerCase()] || ak.indexOf("|") >= 0) continue;
+      plug.push({ name: ak, kind: "app", on: !!aEn[ak], want: !!aEn[ak], del: false });
+    }
+    plug.sort(function (a, b) {
+      var x = dispName(a).toLowerCase(), y = dispName(b).toLowerCase();
+      return x < y ? -1 : (x > y ? 1 : 0);
+    });
+    blockNow = fso.FileExists(UPD_PATH);
+    blockWant = blockNow;
+    $("cbBlk2").checked = blockWant;
+  }
+
+  function dispName(p) { return p.kind === "app" ? friendlyApp(p.name) : friendly(p.name); }
+
+  function pendingCount() {
+    var n = 0;
+    for (var i = 0; i < plug.length; i++) {
+      if (plug[i].del || plug[i].want !== plug[i].on) n++;
+    }
+    if (blockWant !== blockNow) n++;
+    return n;
+  }
+
+  function buildList() {
+    var box = $("plist");
+    var sc = box.scrollTop;
+    var h = "";
+    if (!plug.length) h = '<div class="empty">' + t("mgrEmpty") + '</div>';
+    for (var i = 0; i < plug.length; i++) {
+      var p = plug[i];
+      var cls = "prow" + (p.del ? " del" : (p.want !== p.on ? " chg" : ""));
+      h += '<div class="' + cls + '"><label class="rcb"><input type="checkbox" ' +
+        ((p.want && !p.del) ? 'checked="checked" ' : '') +
+        ((busy || p.del) ? 'disabled="disabled" ' : '') +
+        'onclick="onPlug(' + i + ', this.checked)" /><span>' + esc(dispName(p)) + (p.kind === "app" ? '<b class="tag">' + t("appTag") + '</b>' : '') + '</span></label>' +
+        '<div class="x" title="' + (p.del ? t("undo") : t("remove")) + '" onclick="onDel(' + i + ')">' +
+        (p.del ? "\u21B6" : "\u2715") + '</div></div>';
+    }
+    box.innerHTML = h;
+    try { box.scrollTop = sc; } catch (e) {}
+    $("cbBlk2").checked = blockWant;
+    render();
+  }
+
+  function afterChange() {
+    var n = pendingCount();
+    if (n > 0) setStatus("status3", "mgrPending", "", n); else setStatus("status3", "mgrIdle", "");
+    buildList();
+  }
+
+  function onPlug(i, checked) {
+    if (busy) return;
+    plug[i].want = checked;
+    afterChange();
+  }
+
+  function onDel(i) {
+    if (busy) return;
+    plug[i].del = !plug[i].del;
+    afterChange();
+  }
+
+  function onBlk(checked) {
+    if (busy) return;
+    blockWant = checked;
+    afterChange();
+  }
+
+  function startManageJob(op, argText) {
+    try {
+      manageOp = op;
+      setBusy(true, "manage");
+      setStatus("status3", op === "uninstall" ? "u1" : "mapply", "");
+      if (hadRun) killStale();
+      removeFile(F_STEP); removeFile(F_DONE);
+      writeScripts();
+      if (argText !== "") writeText(F_ARG, argText, true);
+      hadRun = true;
+      shell.Run('powershell -NoProfile -ExecutionPolicy Bypass -File "' + F_PS + '" -Action ' + op, 0, false);
+      startPoll("manage");
+    } catch (e) {
+      finishManage("FAIL|start");
+    }
+  }
+
+  function onApply() {
+    if (busy || pendingCount() === 0) return;
+    var lines = [], needSpice = false;
+    for (var i = 0; i < plug.length; i++) {
+      var p = plug[i];
+      var pre = (p.kind === "app") ? "app" : "";
+      if (p.del) { lines.push(pre + "remove|" + p.name); needSpice = true; }
+      else if (p.want !== p.on) { lines.push(pre + (p.want ? "enable|" : "disable|") + p.name); needSpice = true; }
+    }
+    if (blockWant !== blockNow) lines.push(blockWant ? "block|1" : "allow|1");
+    if (needSpice && !fso.FileExists(SPICE_EXE)) { setStatus("status3", "mgrNoSpice", "err"); return; }
+    startManageJob("manage", lines.join("\r\n"));
+  }
+
+  function onUninstall() {
+    if (busy) return;
+    if (!confirm(raw("confirmUn"))) return;
+    startManageJob("uninstall", "");
+  }
+
+  function tickManage(done) {
+    if (done !== "") { finishManage(done); return; }
+    var s = readStep();
+    if (s) setStatus("status3", s.key, "", s.det);
+    if (ticks > 1440) finishManage("FAIL|timeout");
+  }
+
+  function finishManage(done) {
+    clearInterval(timer);
+    setBusy(false);
+    var parts = done.split("|");
+    var code = parts[0];
+    var detail = parts[1] || "";
+    if (manageOp === "uninstall") {
+      if (code === "OK") {
+        mode = "start";
+        progress = 0; target = 0; current = 1;
+        showSteps(0);
+        setProgress(0);
+        setStatus("status1", "idle1", "");
+        loadPlugins();
+        setStatus("status3", "unOK", "ok");
+      } else {
+        setStatus("status3", "unFail", "err");
+      }
+      buildList();
+      return;
+    }
+    if (code === "OK") {
+      loadPlugins();
+      setStatus("status3", "mgrOK", "ok");
+    } else {
+      var key = "e_" + detail;
+      if (detail === "nospicetify") key = "mgrNoSpice";
+      if (raw(key) === "") key = "e_start";
+      setStatus("status3", key, "err");
+    }
+    buildList();
   }
 </script>
 </body>
